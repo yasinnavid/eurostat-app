@@ -12,63 +12,89 @@ import streamlit as st
 # PAGE SETTINGS
 # =========================================================
 st.set_page_config(
-    page_title="Eurostat Asylum Insights",
-    page_icon="🌍",
+    page_title="Eurostat Asylum Applications Trends",
+    page_icon="📊",
     layout="wide",
 )
 
 
 # =========================================================
-# DESIGN
+# DESIGN - UNHCR DATA VISUALIZATION THEME
 # =========================================================
-FOREST = "#174A3A"
-GREEN = "#267653"
-MID_GREEN = "#4C9A73"
-LIGHT_GREEN = "#DDEFE4"
-PALE_GREEN = "#F3F8F4"
-TEXT = "#29483B"
-GRID = "#E1EAE3"
-COLORS = px.colors.qualitative.Dark24 + px.colors.qualitative.Light24
+UNHCR_BLUE = "#0072BC"
+DARK_BLUE = "#0B3754"
+MID_BLUE = "#4F9ED0"
+LIGHT_BLUE = "#CDE3F1"
+PALE_BLUE = "#F4F9FC"
+CYAN = "#6CD8FD"
+GREEN = "#32C189"
+RED = "#D25A45"
+YELLOW = "#FFC740"
+TEXT = "#243746"
+MUTED = "#5C6F7B"
+GRID = "#D9E5EC"
+COLORS = [UNHCR_BLUE, GREEN, YELLOW, CYAN, RED, "#A097E3", DARK_BLUE, "#BFBFBF"]
 
 st.markdown(
     """
     <style>
-    .stApp {background:linear-gradient(180deg,#FAFCFA 0%,#F0F6F1 100%);}
-    .block-container {padding-top:1.25rem;padding-bottom:2rem;max-width:1500px;}
-    h1,h2,h3 {color:#174A3A;}
-    .hero {padding:25px 30px;border-radius:18px;color:white;margin-bottom:20px;
-        background:linear-gradient(110deg,#123B30 0%,#1F654B 58%,#2F8963 100%);
-        box-shadow:0 10px 28px rgba(23,74,58,.16);}
-    .hero h1 {color:white;margin:0;font-size:2rem;font-weight:750;}
-    .hero p {color:#E5F3E9;margin:8px 0 0;}
-    .section-title {font-size:1.15rem;font-weight:750;color:#174A3A;margin:18px 0 9px;}
-    div[data-testid="stMetric"] {
-        background:#FFFFFF;border:1px solid #DCE9DF;padding:17px 19px;
-        border-radius:15px;box-shadow:0 5px 16px rgba(23,74,58,.07);
-        height:132px;min-height:132px;box-sizing:border-box;
-        display:flex;flex-direction:column;justify-content:space-between;
+    .stApp {background:linear-gradient(180deg,#FFFFFF 0%,#F4F9FC 100%);}
+    .block-container {padding-top:1rem;padding-bottom:2rem;max-width:1760px;}
+    h1,h2,h3 {color:#0B3754;}
+    .hero {
+        padding:32px 38px 28px;border-radius:20px;color:white;margin-bottom:14px;
+        background:linear-gradient(115deg,#0B3754 0%,#05568B 48%,#0072BC 100%);
+        box-shadow:0 12px 30px rgba(11,55,84,.20);position:relative;overflow:hidden;
     }
-    div[data-testid="stMetricLabel"] {color:#587365;font-weight:600;}
-    div[data-testid="stMetricValue"] {color:#1F654B;font-weight:800;}
-    div[data-testid="stMetricDelta"] {font-size:.82rem;}
-    div[data-testid="stPlotlyChart"] {
-        background:white;border:1px solid #DCE9DF;border-radius:15px;
-        padding:8px;overflow:hidden;box-shadow:0 5px 16px rgba(23,74,58,.055);
-    }
-    section[data-testid="stSidebar"] {background:#174A3A;}
+    .hero:after {content:"";position:absolute;width:260px;height:260px;border-radius:50%;
+        right:-90px;top:-145px;background:rgba(108,216,253,.20);}
+    .hero h1 {color:white;margin:0;font-size:2.45rem;font-weight:800;letter-spacing:-.03em;}
+    .hero p {color:#EAF6FC;margin:9px 0 0;font-size:1.08rem;}
+    .hero .credit {color:#CDE3F1;margin-top:16px;font-size:.78rem;letter-spacing:.02em;}
+    .section-title {font-size:1.25rem;font-weight:800;color:#0B3754;margin:16px 0 10px;}
+    .kpi-card {background:#FFFFFF;border:1px solid #D9E5EC;border-top:4px solid #0072BC;
+        padding:15px 16px;border-radius:14px;box-shadow:0 5px 16px rgba(11,55,84,.07);
+        min-height:122px;box-sizing:border-box;overflow:hidden;}
+    .kpi-label {color:#5C6F7B;font-size:.82rem;font-weight:650;line-height:1.25;min-height:32px;}
+    .kpi-value {color:#0B3754;font-size:1.78rem;font-weight:800;line-height:1.12;
+        margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .kpi-text {font-size:1.45rem;white-space:normal;line-height:1.15;}
+    .kpi-delta {font-size:.77rem;font-weight:700;margin-top:7px;}
+    .delta-up {color:#18845A;}.delta-down {color:#B83D32;}.delta-flat {color:#5C6F7B;}
+    div[data-testid="stPlotlyChart"] {background:white;border:1px solid #D9E5EC;
+        border-radius:15px;padding:7px;overflow:hidden;box-shadow:0 5px 16px rgba(11,55,84,.055);}
+    section[data-testid="stSidebar"] {background:#0B3754;}
     section[data-testid="stSidebar"] h1,section[data-testid="stSidebar"] h2,
     section[data-testid="stSidebar"] h3,section[data-testid="stSidebar"] label,
     section[data-testid="stSidebar"] p {color:white !important;}
     section[data-testid="stSidebar"] button {border-radius:9px;}
-    section[data-testid="stSidebar"] button p {color:#173D30 !important;}
-    .note {background:#FFFFFF;border-left:5px solid #4C9A73;padding:11px 14px;
-        border-radius:0 10px 10px 0;color:#365B49;margin:8px 0 14px;}
-    div[data-testid="stExpander"] {border:1px solid #DCE9DF;border-radius:12px;}
+    section[data-testid="stSidebar"] button p {color:#0B3754 !important;}
+    .note {background:#FFFFFF;border-left:5px solid #0072BC;padding:11px 14px;
+        border-radius:0 10px 10px 0;color:#3E5664;margin:8px 0 14px;}
+    div[data-testid="stExpander"] {border:1px solid #D9E5EC;border-radius:12px;}
+    div[role="radiogroup"] {justify-content:flex-end;gap:.2rem;}
+    div[role="radiogroup"] label {background:#FFFFFF;border:1px solid #CDE3F1;
+        padding:.35rem .7rem;border-radius:9px;}
+    @media (max-width: 900px) {
+        .hero {padding:24px 22px;}.hero h1 {font-size:1.85rem;}
+        .kpi-value {font-size:1.42rem;}.kpi-card {min-height:112px;padding:12px;}
+    }
+    @media print {
+        @page {size:A4 landscape;margin:10mm;}
+        section[data-testid="stSidebar"],header[data-testid="stHeader"],
+        div[data-testid="stToolbar"],div[data-testid="stDecoration"],
+        div[data-testid="stStatusWidget"],.stDeployButton,.nav-area {display:none !important;}
+        .stApp {background:#FFFFFF !important;}
+        .block-container {max-width:none !important;padding:0 !important;}
+        .hero {box-shadow:none !important;print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+        div[data-testid="stPlotlyChart"],.kpi-card,.note {box-shadow:none !important;
+            break-inside:avoid;page-break-inside:avoid;}
+        div[data-testid="stVerticalBlock"] > div {break-inside:avoid;page-break-inside:avoid;}
+    }
     </style>
     """,
     unsafe_allow_html=True,
 )
-
 # =========================================================
 # EUROSTAT CONFIGURATION
 # Based on the thesis ETL configuration (00_config.json)
@@ -448,7 +474,7 @@ def style_chart(fig, title, height=420, legend=False):
             y=0.96,
             xanchor="left",
             yanchor="top",
-            font=dict(size=18, color=FOREST),
+            font=dict(size=18, color=DARK_BLUE),
         ),
         height=height,
         margin=dict(l=18, r=18, t=108 if legend else 80, b=25),
@@ -475,8 +501,9 @@ def style_chart(fig, title, height=420, legend=False):
 # USER INTERFACE
 # =========================================================
 st.markdown(
-    '<div class="hero"><h1>🌍 Eurostat Asylum Insights</h1>'
-    "<p>First-time asylum applications by month, year, country of asylum and nationality</p></div>",
+    '<div class="hero"><h1>Eurostat Asylum Applications Trends</h1>'
+    '<p>First-time asylum applications in Europe</p>'
+    '<div class="credit">Created by Yasin Navid</div></div>',
     unsafe_allow_html=True,
 )
 
@@ -513,7 +540,13 @@ with st.sidebar:
         use_container_width=True,
         on_click=clear_filters,
     )
-
+    selected_years = st.slider(
+        "Year range",
+        min_value=CFG["start_year"],
+        max_value=current_year,
+        value=DEFAULT_YEAR_RANGE,
+        key="years",
+    )
     st.markdown("**Country of asylum**")
     st.button(
         "Select all countries",
@@ -529,7 +562,6 @@ with st.sidebar:
         label_visibility="collapsed",
         placeholder="Select countries of asylum",
     )
-
     st.markdown("**Nationality**")
     st.button(
         "Select all nationalities",
@@ -546,24 +578,15 @@ with st.sidebar:
         placeholder="Select nationalities",
     )
     st.caption("Selecting all options may take longer. Results are cached for one hour.")
-
-    selected_years = st.slider(
-        "Year range",
-        min_value=CFG["start_year"],
-        max_value=current_year,
-        value=DEFAULT_YEAR_RANGE,
-        key="years",
-    )
-
     st.divider()
-    st.caption(
-        "Source: Eurostat SDMX 3.0 API · migr_asyappctzm · applicant FRST"
+    st.markdown(
+        'Source: [Eurostat](https://ec.europa.eu/eurostat/) · SDMX 3.0 API · '
+        f'{CFG["dataset"]} · applicant FRST'
     )
     st.caption(
         f"Latest requested month: {latest_available_period} "
         f"(current month minus {CFG['lag_months']} months)"
     )
-
 
 if not selected_countries or not selected_nationalities:
     st.warning("Select at least one country of asylum and one nationality.")
@@ -669,278 +692,219 @@ top_nationality = (
 
 
 # =========================================================
-# OVERVIEW / KPI CARDS
+# YEAR-ON-YEAR KPI AND DISPLAY HELPERS
 # =========================================================
-st.markdown('<div class="section-title">Overview</div>', unsafe_allow_html=True)
-
-k1, k2, k3, k4, k5 = st.columns(5)
-k1.metric("Selected-period total", f"{period_total:,.0f}")
-k2.metric(
-    f"Latest month · {latest_date:%b %Y}",
-    f"{latest_total:,.0f}",
-    f"{change:+.1%}" if change is not None else None,
-)
-k3.metric(f"{latest_date.year} total", f"{latest_year_total:,.0f}")
-k4.metric("Top asylum country", top_country)
-k5.metric("Top nationality", top_nationality)
-
-st.markdown(
-    '<div class="note">The latest year may be incomplete. Eurostat observation '
-    "flags are retained in the downloadable observations where available. "
-    "The dashboard sums the selected sex and age categories to calculate totals.</div>",
-    unsafe_allow_html=True,
-)
+previous_year_total = df.loc[
+    df["Year"] == latest_date.year - 1, "First-time applications"
+].sum()
+year_change = None
+if previous_year_total != 0:
+    year_change = (latest_year_total - previous_year_total) / previous_year_total
 
 
-# =========================================================
-# APPLICATIONS OVER TIME
-# =========================================================
-st.markdown(
-    '<div class="section-title">Applications over time</div>',
-    unsafe_allow_html=True,
-)
+def compact_number(value):
+    """Use readable automatic units while retaining useful precision."""
+    value = float(value)
+    absolute = abs(value)
+    if absolute >= 1_000_000_000:
+        return f"{value / 1_000_000_000:.1f}B".replace(".0B", "B")
+    if absolute >= 1_000_000:
+        return f"{value / 1_000_000:.1f}M".replace(".0M", "M")
+    if absolute >= 1_000:
+        return f"{value / 1_000:.1f}K".replace(".0K", "K")
+    return f"{value:,.0f}"
 
+
+def delta_html(value, comparison):
+    if value is None:
+        return '<div class="kpi-delta delta-flat">No comparison available</div>'
+    if value > 0:
+        return f'<div class="kpi-delta delta-up">▲ {abs(value):.1%} up vs {comparison}</div>'
+    if value < 0:
+        return f'<div class="kpi-delta delta-down">▼ {abs(value):.1%} down vs {comparison}</div>'
+    return f'<div class="kpi-delta delta-flat">● 0.0% vs {comparison}</div>'
+
+
+def kpi_card(label, value, delta=None, text_value=False):
+    value_class = "kpi-value kpi-text" if text_value else "kpi-value"
+    st.markdown(
+        f'<div class="kpi-card"><div class="kpi-label">{label}</div>'
+        f'<div class="{value_class}" title="{value}">{value}</div>'
+        f'{delta or ""}</div>',
+        unsafe_allow_html=True,
+    )
+
+
+# Shared aggregates
 monthly = (
-    df.groupby(["Date", "Country of asylum"], as_index=False)[
-        "First-time applications"
-    ].sum()
+    df.groupby(["Date", "Country of asylum"], as_index=False)["First-time applications"].sum()
 )
-
-fig_monthly = px.line(
-    monthly,
-    x="Date",
-    y="First-time applications",
-    color="Country of asylum",
-    markers=True,
-    color_discrete_sequence=COLORS,
-)
-style_chart(fig_monthly, "Monthly first-time asylum applications", 475, True)
-fig_monthly.update_traces(
-    line=dict(width=2.7),
-    marker=dict(size=5),
-    hovertemplate=(
-        "<b>%{fullData.name}</b><br>%{x|%b %Y}<br>"
-        "%{y:,.0f}<extra></extra>"
-    ),
-)
-fig_monthly.update_xaxes(title="Month", gridcolor=GRID)
-fig_monthly.update_yaxes(
-    title="First-time applications",
-    tickformat=",.0f",
-    gridcolor=GRID,
-)
-st.plotly_chart(fig_monthly, use_container_width=True)
-
-
 yearly = (
-    df.groupby(["Year", "Country of asylum"], as_index=False)[
-        "First-time applications"
-    ].sum()
+    df.groupby(["Year", "Country of asylum"], as_index=False)["First-time applications"].sum()
 )
-
-fig_yearly = px.bar(
-    yearly,
-    x="Year",
-    y="First-time applications",
-    color="Country of asylum",
-    barmode="group",
-    color_discrete_sequence=COLORS,
-)
-style_chart(fig_yearly, "Annual first-time asylum applications", 450, True)
-fig_yearly.update_xaxes(title="Year", dtick=1, gridcolor=GRID)
-fig_yearly.update_yaxes(
-    title="First-time applications",
-    tickformat=",.0f",
-    gridcolor=GRID,
-)
-st.plotly_chart(fig_yearly, use_container_width=True)
-
-
-# =========================================================
-# COUNTRY AND NATIONALITY ANALYSIS
-# =========================================================
-st.markdown(
-    '<div class="section-title">Country and nationality analysis</div>',
-    unsafe_allow_html=True,
-)
-
-left, right = st.columns(2)
-
 country_totals = (
     df.groupby("Country of asylum", as_index=False)["First-time applications"]
-    .sum()
-    .sort_values("First-time applications")
+    .sum().sort_values("First-time applications")
 )
-
-with left:
-    fig_country = px.bar(
-        country_totals,
-        x="First-time applications",
-        y="Country of asylum",
-        orientation="h",
-        color="First-time applications",
-        color_continuous_scale=["#E6F2E9", "#78B68E", FOREST],
-        text_auto=".3s",
-    )
-    style_chart(fig_country, "Applications by country of asylum", 470)
-    fig_country.update_layout(coloraxis_showscale=False)
-    fig_country.update_xaxes(
-        title="First-time applications",
-        tickformat=",.0f",
-        gridcolor=GRID,
-    )
-    fig_country.update_yaxes(title="")
-    st.plotly_chart(fig_country, use_container_width=True)
-
-
 nationality_totals = (
     df.groupby("Nationality", as_index=False)["First-time applications"]
-    .sum()
-    .sort_values("First-time applications")
+    .sum().sort_values("First-time applications")
 )
 
-with right:
-    fig_nat = px.bar(
-        nationality_totals,
-        x="First-time applications",
-        y="Nationality",
-        orientation="h",
-        color="First-time applications",
-        color_continuous_scale=["#E6F2E9", "#78B68E", GREEN],
-        text_auto=".3s",
+# Top navigation keeps each view focused and makes browser printing predictable.
+nav_left, nav_right = st.columns([1.15, 2.85], vertical_alignment="center")
+with nav_left:
+    st.caption("Choose a dashboard page")
+with nav_right:
+    page = st.radio(
+        "Dashboard page",
+        ["Overview", "Trends", "Nationalities", "Map"],
+        horizontal=True,
+        label_visibility="collapsed",
+        key="dashboard_page",
     )
-    style_chart(fig_nat, "Applications by nationality", 470)
-    fig_nat.update_layout(coloraxis_showscale=False)
-    fig_nat.update_xaxes(
-        title="First-time applications",
-        tickformat=",.0f",
-        gridcolor=GRID,
+
+if page == "Overview":
+    st.markdown('<div class="section-title">Overview</div>', unsafe_allow_html=True)
+    k1, k2, k3, k4, k5 = st.columns(5)
+    with k1:
+        kpi_card("Selected-period total", compact_number(period_total))
+    with k2:
+        kpi_card(
+            f"Latest month · {latest_date:%b %Y}",
+            compact_number(latest_total),
+            delta_html(change, "previous month"),
+        )
+    with k3:
+        kpi_card(
+            f"{latest_date.year} total",
+            compact_number(latest_year_total),
+            delta_html(year_change, "previous year"),
+        )
+    with k4:
+        kpi_card("Top asylum country", top_country, text_value=True)
+    with k5:
+        kpi_card("Top nationality", top_nationality, text_value=True)
+
+    st.markdown(
+        '<div class="note">The latest year may be incomplete. Eurostat observation '
+        'flags are retained in the downloadable observations where available. '
+        'The dashboard sums the selected sex and age categories to calculate totals.</div>',
+        unsafe_allow_html=True,
     )
-    fig_nat.update_yaxes(title="")
-    st.plotly_chart(fig_nat, use_container_width=True)
 
+    fig_overview = px.line(
+        monthly, x="Date", y="First-time applications", color="Country of asylum",
+        markers=True, color_discrete_sequence=COLORS,
+    )
+    style_chart(fig_overview, "Monthly first-time asylum applications", 500, True)
+    fig_overview.update_traces(
+        line=dict(width=2.7), marker=dict(size=5),
+        hovertemplate="<b>%{fullData.name}</b><br>%{x|%b %Y}<br>%{y:,.0f}<extra></extra>",
+    )
+    fig_overview.update_xaxes(title="Month", gridcolor=GRID)
+    fig_overview.update_yaxes(title="First-time applications", tickformat="~s", gridcolor=GRID)
+    st.plotly_chart(fig_overview, use_container_width=True)
 
-matrix = df.pivot_table(
-    index="Nationality",
-    columns="Country of asylum",
-    values="First-time applications",
-    aggfunc="sum",
-    fill_value=0,
-)
+elif page == "Trends":
+    st.markdown('<div class="section-title">Trends</div>', unsafe_allow_html=True)
+    fig_monthly = px.line(
+        monthly, x="Date", y="First-time applications", color="Country of asylum",
+        markers=True, color_discrete_sequence=COLORS,
+    )
+    style_chart(fig_monthly, "Monthly first-time asylum applications", 500, True)
+    fig_monthly.update_traces(
+        line=dict(width=2.7), marker=dict(size=5),
+        hovertemplate="<b>%{fullData.name}</b><br>%{x|%b %Y}<br>%{y:,.0f}<extra></extra>",
+    )
+    fig_monthly.update_xaxes(title="Month", gridcolor=GRID)
+    fig_monthly.update_yaxes(title="First-time applications", tickformat="~s", gridcolor=GRID)
+    st.plotly_chart(fig_monthly, use_container_width=True)
 
-# Keep the heatmap readable when every country and nationality is selected.
-heatmap_labels = ".3s" if len(matrix) <= 12 and len(matrix.columns) <= 12 else False
+    fig_yearly = px.bar(
+        yearly, x="Year", y="First-time applications", color="Country of asylum",
+        barmode="group", color_discrete_sequence=COLORS,
+    )
+    style_chart(fig_yearly, "Annual first-time asylum applications", 470, True)
+    fig_yearly.update_xaxes(title="Year", dtick=1, gridcolor=GRID)
+    fig_yearly.update_yaxes(title="First-time applications", tickformat="~s", gridcolor=GRID)
+    st.plotly_chart(fig_yearly, use_container_width=True)
 
-fig_heat = px.imshow(
-    matrix,
-    aspect="auto",
-    color_continuous_scale=["#F3F8F4", "#A8D2B5", FOREST],
-    text_auto=heatmap_labels,
-    labels=dict(color="Applications"),
-)
-style_chart(
-    fig_heat,
-    "Country of asylum × nationality",
-    max(420, 42 * len(matrix) + 120),
-)
-fig_heat.update_xaxes(title="Country of asylum")
-fig_heat.update_yaxes(title="Nationality")
-st.plotly_chart(fig_heat, use_container_width=True)
+elif page == "Nationalities":
+    st.markdown('<div class="section-title">Countries and nationalities</div>', unsafe_allow_html=True)
+    left, right = st.columns(2)
+    with left:
+        fig_country = px.bar(
+            country_totals, x="First-time applications", y="Country of asylum",
+            orientation="h", color_discrete_sequence=[UNHCR_BLUE], text_auto=".3s",
+        )
+        style_chart(fig_country, "Applications by country of asylum", 540)
+        fig_country.update_traces(marker_color=UNHCR_BLUE)
+        fig_country.update_xaxes(title="First-time applications", tickformat="~s", gridcolor=GRID)
+        fig_country.update_yaxes(title="")
+        st.plotly_chart(fig_country, use_container_width=True)
+    with right:
+        fig_nat = px.bar(
+            nationality_totals, x="First-time applications", y="Nationality",
+            orientation="h", color_discrete_sequence=[MID_BLUE], text_auto=".3s",
+        )
+        style_chart(fig_nat, "Applications by nationality", 540)
+        fig_nat.update_traces(marker_color=MID_BLUE)
+        fig_nat.update_xaxes(title="First-time applications", tickformat="~s", gridcolor=GRID)
+        fig_nat.update_yaxes(title="")
+        st.plotly_chart(fig_nat, use_container_width=True)
 
-
-# =========================================================
-# GEOGRAPHIC VIEW
-# =========================================================
-st.markdown(
-    '<div class="section-title">Geographic view</div>',
-    unsafe_allow_html=True,
-)
-
-map_data = country_totals.copy()
-country_code_by_name = {name: code for name, code in COUNTRIES.items()}
-map_data["Code"] = map_data["Country of asylum"].map(country_code_by_name)
-map_data["Latitude"] = map_data["Code"].map(
-    lambda code: CAPITALS.get(code, (None, None, None))[0]
-)
-map_data["Longitude"] = map_data["Code"].map(
-    lambda code: CAPITALS.get(code, (None, None, None))[1]
-)
-map_data["Capital"] = map_data["Code"].map(
-    lambda code: CAPITALS.get(code, (None, None, None))[2]
-)
-map_data = map_data.dropna(subset=["Latitude", "Longitude"])
-
-if not map_data.empty:
-    max_value = map_data["First-time applications"].max()
-    if max_value > 0:
-        map_data["Marker_Size"] = 12 + 28 * (
-            map_data["First-time applications"] / max_value
-        ).pow(0.5)
+elif page == "Map":
+    st.markdown('<div class="section-title">Map</div>', unsafe_allow_html=True)
+    map_data = country_totals.copy()
+    country_code_by_name = {name: code for name, code in COUNTRIES.items()}
+    map_data["Code"] = map_data["Country of asylum"].map(country_code_by_name)
+    map_data["Latitude"] = map_data["Code"].map(lambda code: CAPITALS.get(code, (None, None, None))[0])
+    map_data["Longitude"] = map_data["Code"].map(lambda code: CAPITALS.get(code, (None, None, None))[1])
+    map_data["Capital"] = map_data["Code"].map(lambda code: CAPITALS.get(code, (None, None, None))[2])
+    map_data = map_data.dropna(subset=["Latitude", "Longitude"])
+    if not map_data.empty:
+        fig_map = px.scatter_map(
+            map_data,
+            lat="Latitude", lon="Longitude",
+            size="First-time applications", size_max=48,
+            hover_name="Country of asylum",
+            hover_data={
+                "Capital": True, "First-time applications": ":,.0f",
+                "Latitude": False, "Longitude": False,
+            },
+            map_style="open-street-map", zoom=2.3, center={"lat": 50, "lon": 12},
+        )
+        fig_map.update_traces(
+            marker=dict(color=UNHCR_BLUE, opacity=.78, sizemin=8),
+            text=map_data["First-time applications"].map(compact_number),
+            textposition="top center",
+            mode="markers+text",
+            textfont=dict(size=10, color=DARK_BLUE),
+        )
+        fig_map.update_layout(
+            title=dict(text="First-time applications by country of asylum", x=.02, y=.97,
+                       xanchor="left", yanchor="top", font=dict(size=18, color=DARK_BLUE)),
+            height=650, margin=dict(l=8, r=8, t=65, b=8),
+            paper_bgcolor="rgba(0,0,0,0)", showlegend=False,
+        )
+        st.plotly_chart(fig_map, use_container_width=True)
+        st.caption("Bubble size represents the selected-period total. Labels use compact units (K/M/B).")
     else:
-        map_data["Marker_Size"] = 16
-
-    fig_map = px.scatter_map(
-        map_data,
-        lat="Latitude",
-        lon="Longitude",
-        size="Marker_Size",
-        size_max=34,
-        color="First-time applications",
-        hover_name="Country of asylum",
-        hover_data={
-            "Capital": True,
-            "First-time applications": ":,.0f",
-            "Marker_Size": False,
-            "Latitude": False,
-            "Longitude": False,
-        },
-        color_continuous_scale=["#BFE3C9", MID_GREEN, FOREST],
-        map_style="open-street-map",
-        zoom=2.3,
-        center={"lat": 50, "lon": 12},
-    )
-    fig_map.update_traces(marker=dict(opacity=0.86))
-    fig_map.update_layout(
-        title=dict(
-            text="First-time applications by country of asylum",
-            x=0.02,
-            y=0.97,
-            xanchor="left",
-            yanchor="top",
-            font=dict(size=18, color=FOREST),
-        ),
-        height=560,
-        margin=dict(l=8, r=8, t=65, b=8),
-        paper_bgcolor="rgba(0,0,0,0)",
-        coloraxis_colorbar=dict(title="Applications", thickness=12, len=0.65),
-    )
-    st.plotly_chart(fig_map, use_container_width=True)
-else:
-    st.info("No mapped asylum-country coordinates are available for this selection.")
-
+        st.info("No mapped asylum-country coordinates are available for this selection.")
 
 # =========================================================
 # DATA TABLE AND CSV DOWNLOAD
 # =========================================================
 with st.expander("View and download the Eurostat observations"):
-    table = df[
-        [
-            "Date",
-            "Year",
-            "Month",
-            "Country of asylum",
-            "Nationality",
-            "First-time applications",
-            "Status",
-        ]
-    ].sort_values(
-        ["Date", "Country of asylum", "Nationality"],
-        ascending=[False, True, True],
+    table = df[[
+        "Date", "Year", "Month", "Country of asylum", "Nationality",
+        "First-time applications", "Status",
+    ]].sort_values(
+        ["Date", "Country of asylum", "Nationality"], ascending=[False, True, True]
     ).copy()
-
     table["Date"] = table["Date"].dt.strftime("%Y-%m")
     st.dataframe(table, use_container_width=True, hide_index=True)
-
     csv_data = table.to_csv(index=False).encode("utf-8-sig")
     st.download_button(
         "Download selected Eurostat data as CSV",
@@ -949,8 +913,7 @@ with st.expander("View and download the Eurostat observations"):
         mime="text/csv",
     )
 
-
 st.caption(
     f"Showing {len(df):,} monthly country-nationality observations. "
-    f"Source: Eurostat SDMX 3.0 API · {CFG['dataset']}."
+    f"Source: [Eurostat](https://ec.europa.eu/eurostat/) SDMX 3.0 API · {CFG['dataset']}."
 )
