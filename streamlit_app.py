@@ -37,14 +37,14 @@ html,body,[class*="css"]{font-family:Arial,"Helvetica Neue",sans-serif;}
 h1,h2,h3{color:var(--text);}
 
 /* Portfolio-style header */
-.hero{min-height:0;padding:16px 28px;border-radius:14px;color:#fff;margin-bottom:12px;
+.hero{min-height:0;padding:13px 28px;border-radius:14px;color:#fff;margin-bottom:12px;
   background:linear-gradient(105deg,#0877C6 0%,#006DB6 56%,#0877C6 100%);
   box-shadow:0 10px 24px rgba(11,55,84,.14);display:grid;
-  grid-template-columns:auto 1fr auto;align-items:center;gap:20px;overflow:hidden;}
-.hero-icon{font-size:3.05rem;line-height:1;padding-right:20px;border-right:2px solid rgba(255,255,255,.82);}
-.hero-copy h1{color:#fff;margin:0;font-size:1.82rem;font-weight:800;letter-spacing:-.025em;line-height:1.05;white-space:nowrap;}
-.hero-copy p{color:#fff;margin:5px 0 0;font-size:1.05rem;line-height:1.15;}
-.hero .credit{color:#fff;font-size:.92rem;white-space:nowrap;padding:10px 0 10px 24px;border-left:2px solid rgba(255,255,255,.75);}
+  grid-template-columns:auto 1fr auto;align-items:stretch;gap:20px;overflow:hidden;}
+.hero-icon{width:84px;min-height:76px;padding-right:22px;border-right:3px solid rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;box-sizing:content-box}.hero-icon svg{width:66px;height:66px;display:block;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px}.hero-copy h1{color:#fff;margin:0!important;padding:0!important;font-size:1.82rem;font-weight:800;letter-spacing:-.025em;line-height:1.02;white-space:nowrap;}
+.hero-copy p{color:#fff;margin:0!important;padding:0!important;font-size:1.03rem;line-height:1.08;}
+.hero .credit{color:#fff;font-size:.92rem;white-space:nowrap;padding:0 0 0 24px;border-left:2px solid rgba(255,255,255,.75);display:flex;align-items:center;}
 .section-title{font-size:1.36rem;font-weight:800;color:var(--text);margin:3px 0 9px;}
 
 /* KPI cards */
@@ -60,7 +60,7 @@ h1,h2,h3{color:var(--text);}
 .delta-up .delta-number{color:#18845A;font-weight:800}.delta-down .delta-number{color:#D43D34;font-weight:800}
 
 /* Navigation styled as clean portfolio buttons */
-main div[data-testid="stButton"] button{border-radius:8px;min-height:48px;font-size:1.04rem;font-weight:700;
+main div[data-testid="stButton"] button{border-radius:8px;min-height:46px;font-size:1.02rem;font-weight:700;
   box-shadow:none;transition:background .16s ease,border-color .16s ease,transform .16s ease;}
 main div[data-testid="stButton"] button[kind="secondary"]{background:#fff;border:1.5px solid var(--unhcr-blue);color:var(--unhcr-blue);}
 main div[data-testid="stButton"] button[kind="secondary"] p{color:var(--unhcr-blue)!important;}
@@ -97,7 +97,7 @@ section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button 
 
 @media(max-width:900px){
  .block-container{padding-top:.55rem}.hero{grid-template-columns:auto 1fr;padding:20px;gap:16px}
- .hero-icon{font-size:2.45rem;padding-right:14px}.hero-copy h1{font-size:1.45rem;white-space:normal}.hero-copy p{font-size:.95rem}
+ .hero-icon{width:58px;min-height:62px;padding-right:12px}.hero-icon svg{width:52px;height:52px}.hero-copy h1{font-size:1.42rem;white-space:normal}.hero-copy p{font-size:.95rem}
  .hero .credit{grid-column:1/-1;border-left:0;border-top:1px solid rgba(255,255,255,.5);padding:10px 0 0}
  .kpi-value{font-size:1.4rem}.kpi-card{height:122px;padding:10px 12px}
 }
@@ -512,7 +512,7 @@ def style_chart(fig, title, height=420, legend=False):
 # =========================================================
 # USER INTERFACE
 # =========================================================
-st.markdown('<div class="hero"><div class="hero-icon">🌐</div><div class="hero-copy"><h1>Eurostat Analytical Dashboard</h1><p>First-time asylum applications in Europe</p></div><div class="credit">Created by Yasin Navid</div></div>',unsafe_allow_html=True)
+st.markdown('<div class="hero"><div class="hero-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26"/><path d="M6 32h52"/><path d="M32 6c8 7 13 16 13 26S40 51 32 58"/><path d="M32 6c-8 7-13 16-13 26s5 19 13 26"/><path d="M11 18h42"/><path d="M11 46h42"/></svg></div><div class="hero-copy"><h1>Eurostat Analytical Dashboard</h1><p>First-time asylum applications in Europe</p></div><div class="credit">Created by Yasin Navid</div></div>',unsafe_allow_html=True)
 
 now = pd.Timestamp.now()
 current_year = now.year
@@ -693,7 +693,7 @@ else:
 if "dashboard_page" not in st.session_state: st.session_state.dashboard_page="Overview"
 def go(page_name): st.session_state.dashboard_page=page_name
 st.markdown('<div class="nav-row">',unsafe_allow_html=True)
-sp1,b1,b2,b3,sp2=st.columns([1.1,1.25,1.25,1.45,1.1],gap="large")
+sp1,b1,b2,b3,sp2=st.columns([1.5,1,1,1,1.5],gap="large")
 for col,name in [(b1,"Overview"),(b2,"Trends"),(b3,"Nationalities")]:
     with col:
         st.button(name,key=f"nav_{name}",type="primary" if st.session_state.dashboard_page==name else "secondary",use_container_width=True,on_click=go,args=(name,))
