@@ -512,7 +512,20 @@ def style_chart(fig, title, height=420, legend=False):
 # =========================================================
 # USER INTERFACE
 # =========================================================
-st.markdown('<div class="hero"><div class="hero-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25"/><path d="M7 32h50"/><path d="M32 7c7.7 7 12 15.6 12 25S39.7 50 32 57"/><path d="M32 7c-7.7 7-12 15.6-12 25s4.3 18 12 25"/><path d="M12 18.5h40"/><path d="M12 45.5h40"/></svg></div><div class="hero-divider-left"></div><div class="hero-copy"><h1>Eurostat Asylum Applications Trends</h1><p>First-time asylum applications in Europe</p></div><div class="hero-divider-right"></div><div class="credit">Created by Yasin Navid</div></div>',unsafe_allow_html=True)
+st.markdown('<div class="hero"><div class="hero-copy"><h1>Eurostat Asylum Applications Trends</h1><p>First-time asylum applications in Europe</p></div><div class="hero-divider-right"></div><div class="credit">Created by Yasin Navid</div></div>',unsafe_allow_html=True)
+st.markdown("""
+<style>
+/* Final simplified header override */
+.hero{height:132px!important;min-height:132px!important;padding:0 34px!important;display:grid!important;grid-template-columns:minmax(0,1fr) 1px auto!important;align-items:center!important;column-gap:24px!important;}
+.hero-copy{height:82px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;gap:4px!important;min-width:0!important;}
+.hero-copy h1{margin:0!important;padding:0!important;line-height:1.04!important;}
+.hero-copy p{margin:0!important;padding:0!important;line-height:1.08!important;}
+.hero-divider-right{width:1px!important;height:60px!important;background:rgba(255,255,255,.88)!important;justify-self:center!important;}
+.hero .credit{height:82px!important;margin:0!important;padding:0!important;display:flex!important;align-items:center!important;color:#fff!important;}
+@media(max-width:900px){.hero{height:auto!important;min-height:120px!important;padding:16px 20px!important;grid-template-columns:minmax(0,1fr)!important}.hero-copy{height:78px!important}.hero-divider-right,.hero .credit{display:none!important}}
+</style>
+""",unsafe_allow_html=True)
+
 
 now = pd.Timestamp.now()
 current_year = now.year
