@@ -27,15 +27,84 @@ TEXT="#243746"; MUTED="#5C6F7B"; GRID="#D9E5EC"
 COLORS=[UNHCR_BLUE,GREEN,YELLOW,CYAN,RED,"#A097E3",DARK_BLUE,"#BFBFBF"]
 st.markdown("""
 <style>
-.stApp{background:linear-gradient(180deg,#fff 0%,#F4F9FC 100%)}.block-container{padding-top:1rem;padding-bottom:2rem;max-width:1760px}h1,h2,h3{color:#0B3754}
-.hero{padding:32px 38px 28px;border-radius:20px;color:white;margin-bottom:12px;background:linear-gradient(115deg,#0B3754 0%,#05568B 48%,#0072BC 100%);box-shadow:0 12px 30px rgba(11,55,84,.2);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-90px;top:-145px;background:rgba(108,216,253,.2)}.hero h1{color:white;margin:0;font-size:2.45rem;font-weight:800;letter-spacing:-.03em}.hero p{color:#EAF6FC;margin:9px 0 0;font-size:1.08rem}.hero .credit{color:#CDE3F1;margin-top:16px;font-size:.78rem}.section-title{font-size:1.25rem;font-weight:800;color:#0B3754;margin:2px 0 7px}
-.kpi-card{background:#fff;border:1px solid #D9E5EC;border-top:4px solid #0072BC;padding:10px 16px;border-radius:14px;box-shadow:0 5px 16px rgba(11,55,84,.07);height:126px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column}.kpi-label{color:#5C6F7B;font-size:.82rem;font-weight:650;line-height:1.25;min-height:32px}.kpi-value{color:#0B3754;font-size:1.78rem;font-weight:800;line-height:1.12;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kpi-text{font-size:1.45rem;white-space:normal}.kpi-delta{font-size:.9rem;font-weight:650;margin-top:6px;padding-top:0;color:#5C6F7B}.delta-up,.delta-down,.delta-flat{color:#5C6F7B}.delta-up .delta-number{color:#18845A;font-weight:800}.delta-down .delta-number{color:#D25A45;font-weight:800}
-div[data-testid="stPlotlyChart"]{background:#fff;border:1px solid #D9E5EC;border-radius:15px;padding:7px;overflow:hidden;box-shadow:0 5px 16px rgba(11,55,84,.055)}section[data-testid="stSidebar"]{background:#0B3754}section[data-testid="stSidebar"] h1,section[data-testid="stSidebar"] h2,section[data-testid="stSidebar"] h3,section[data-testid="stSidebar"] label,section[data-testid="stSidebar"] p{color:white!important}section[data-testid="stSidebar"] button p{color:#0B3754!important}
-section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button,section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button svg{color:#FFFFFF!important;fill:#FFFFFF!important}
-[data-testid="stSidebarCollapsedControl"] button,[data-testid="stSidebarCollapsedControl"] button svg{color:#0B3754!important;fill:#0B3754!important}.note{background:#fff;border-left:5px solid #0072BC;padding:11px 14px;border-radius:0 10px 10px 0;color:#3E5664;margin:8px 0 14px}
-.nav-row div[data-testid="stButton"] button{min-width:145px;border-radius:9px;transition:background .16s ease,border-color .16s ease;box-shadow:none}.nav-row div[data-testid="stButton"] button:hover{background:#EAF5FB;border-color:#4F9ED0;color:#0B3754}.nav-row div[data-testid="stButton"] button[kind="primary"]{background:#0072BC;border-color:#0072BC;color:white}.nav-row div[data-testid="stButton"] button[kind="primary"] p{color:white!important}
-@media(max-width:900px){.hero{padding:24px 22px}.hero h1{font-size:1.85rem}.kpi-value{font-size:1.42rem}.kpi-card{height:122px;padding:9px 12px}}
-@media print{@page{size:A4 landscape;margin:10mm}section[data-testid="stSidebar"],header[data-testid="stHeader"],div[data-testid="stToolbar"],div[data-testid="stDecoration"],div[data-testid="stStatusWidget"],.stDeployButton,.nav-row{display:none!important}.stApp{background:#fff!important}.block-container{max-width:none!important;padding:0!important}.hero,div[data-testid="stPlotlyChart"],.kpi-card,.note{box-shadow:none!important;break-inside:avoid}}
+:root{
+  --unhcr-blue:#0072BC;--deep:#073B5C;--navy:#0B3754;--mid:#4F9ED0;
+  --pale:#F4F9FC;--line:#C7DCEB;--text:#0B3754;--muted:#526A7A;
+}
+html,body,[class*="css"]{font-family:Arial,"Helvetica Neue",sans-serif;}
+.stApp{background:linear-gradient(180deg,#FFFFFF 0%,#F5FAFD 100%);}
+.block-container{padding-top:.85rem;padding-bottom:2rem;max-width:1760px;}
+h1,h2,h3{color:var(--text);}
+
+/* Portfolio-style header */
+.hero{min-height:110px;padding:22px 30px;border-radius:14px;color:#fff;margin-bottom:12px;
+  background:linear-gradient(105deg,#0877C6 0%,#006DB6 56%,#0877C6 100%);
+  box-shadow:0 10px 24px rgba(11,55,84,.14);display:grid;
+  grid-template-columns:auto 1fr auto;align-items:center;gap:22px;overflow:hidden;}
+.hero-icon{font-size:3.35rem;line-height:1;padding-right:22px;border-right:2px solid rgba(255,255,255,.82);}
+.hero-copy h1{color:#fff;margin:0;font-size:2.05rem;font-weight:800;letter-spacing:-.025em;line-height:1.08;}
+.hero-copy p{color:#fff;margin:7px 0 0;font-size:1.18rem;line-height:1.2;}
+.hero .credit{color:#fff;font-size:.95rem;white-space:nowrap;padding:14px 0 14px 26px;border-left:2px solid rgba(255,255,255,.75);}
+.section-title{font-size:1.36rem;font-weight:800;color:var(--text);margin:3px 0 9px;}
+
+/* KPI cards */
+.kpi-card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--unhcr-blue);
+  padding:12px 16px 10px;border-radius:13px;box-shadow:0 5px 14px rgba(11,55,84,.09);
+  height:128px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;}
+.kpi-label{color:var(--muted);font-size:.84rem;font-weight:650;line-height:1.2;min-height:28px;}
+.kpi-value{color:var(--text);font-size:1.85rem;font-weight:800;line-height:1.08;margin-top:3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.kpi-text{font-size:1.45rem;white-space:normal;}
+.kpi-delta{font-size:.87rem;font-weight:650;margin-top:6px;color:var(--muted);line-height:1.15;}
+.delta-up,.delta-down,.delta-flat{color:var(--muted)}
+.delta-up .delta-number{color:#18845A;font-weight:800}.delta-down .delta-number{color:#D43D34;font-weight:800}
+
+/* Navigation styled as clean portfolio buttons */
+main div[data-testid="stButton"] button{border-radius:8px;min-height:46px;font-size:1.02rem;font-weight:700;
+  box-shadow:none;transition:background .16s ease,border-color .16s ease,transform .16s ease;}
+main div[data-testid="stButton"] button[kind="secondary"]{background:#fff;border:1.5px solid var(--unhcr-blue);color:var(--unhcr-blue);}
+main div[data-testid="stButton"] button[kind="secondary"] p{color:var(--unhcr-blue)!important;}
+main div[data-testid="stButton"] button[kind="secondary"]:hover{background:#EAF5FB;border-color:#05568B;transform:translateY(-1px);}
+main div[data-testid="stButton"] button[kind="primary"]{background:var(--unhcr-blue);border:1.5px solid var(--unhcr-blue);color:#fff;}
+main div[data-testid="stButton"] button[kind="primary"] p{color:#fff!important;}
+
+/* Information note and visual containers */
+.note{background:#fff;border:1px solid #E1ECF3;border-left:6px solid var(--unhcr-blue);
+  padding:13px 18px;border-radius:0 10px 10px 0;color:#304E61;margin:12px 0 16px;
+  box-shadow:0 3px 10px rgba(11,55,84,.05);}
+div[data-testid="stPlotlyChart"]{background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:7px;overflow:hidden;box-shadow:0 5px 16px rgba(11,55,84,.07);}
+div[data-testid="stExpander"]{background:#fff;border:1px solid var(--line);border-radius:12px;}
+
+/* Dark portfolio sidebar */
+section[data-testid="stSidebar"]{background:linear-gradient(180deg,#0A3C5C 0%,#06324E 100%);border-right:1px solid #164F70;}
+section[data-testid="stSidebar"]>div{padding-top:1.2rem;}
+section[data-testid="stSidebar"] h1,section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3,section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] p,section[data-testid="stSidebar"] span{color:#fff!important;}
+section[data-testid="stSidebar"] h2{font-size:1.55rem;font-weight:800;margin-bottom:1.1rem;}
+section[data-testid="stSidebar"] div[data-testid="stButton"] button{background:transparent!important;
+  border:2px solid rgba(255,255,255,.9)!important;border-radius:9px!important;min-height:48px;}
+section[data-testid="stSidebar"] div[data-testid="stButton"] button p{color:#fff!important;font-weight:650;}
+section[data-testid="stSidebar"] div[data-testid="stButton"] button:hover{background:rgba(255,255,255,.10)!important;}
+section[data-testid="stSidebar"] div[data-baseweb="select"]>div{background:#fff;border-color:#fff;border-radius:9px;min-height:48px;}
+section[data-testid="stSidebar"] div[data-baseweb="select"] span,
+section[data-testid="stSidebar"] div[data-baseweb="select"] input{color:var(--navy)!important;}
+section[data-testid="stSidebar"] [data-testid="stSlider"]{padding-top:.15rem;padding-bottom:.35rem;}
+section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button,
+section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button svg{color:#fff!important;fill:#fff!important;}
+[data-testid="stSidebarCollapsedControl"] button,[data-testid="stSidebarCollapsedControl"] button svg{color:var(--navy)!important;fill:var(--navy)!important;}
+
+@media(max-width:900px){
+ .block-container{padding-top:.55rem}.hero{grid-template-columns:auto 1fr;padding:20px;gap:16px}
+ .hero-icon{font-size:2.45rem;padding-right:14px}.hero-copy h1{font-size:1.55rem}.hero-copy p{font-size:.95rem}
+ .hero .credit{grid-column:1/-1;border-left:0;border-top:1px solid rgba(255,255,255,.5);padding:10px 0 0}
+ .kpi-value{font-size:1.4rem}.kpi-card{height:122px;padding:10px 12px}
+}
+@media print{@page{size:A4 landscape;margin:10mm}section[data-testid="stSidebar"],header[data-testid="stHeader"],
+div[data-testid="stToolbar"],div[data-testid="stDecoration"],div[data-testid="stStatusWidget"],.stDeployButton,.nav-row{display:none!important}
+.stApp{background:#fff!important}.block-container{max-width:none!important;padding:0!important}
+.hero,div[data-testid="stPlotlyChart"],.kpi-card,.note{box-shadow:none!important;break-inside:avoid}}
 </style>
 """,unsafe_allow_html=True)
 # =========================================================
@@ -443,7 +512,7 @@ def style_chart(fig, title, height=420, legend=False):
 # =========================================================
 # USER INTERFACE
 # =========================================================
-st.markdown('<div class="hero"><h1>Eurostat Asylum Applications Trends</h1><p>First-time asylum applications in Europe</p><div class="credit">Created by Yasin Navid</div></div>',unsafe_allow_html=True)
+st.markdown('<div class="hero"><div class="hero-icon">◎</div><div class="hero-copy"><h1>Eurostat Asylum Applications Trends</h1><p>First-time asylum applications in Europe</p></div><div class="credit">Created by Yasin Navid</div></div>',unsafe_allow_html=True)
 
 now = pd.Timestamp.now()
 current_year = now.year
