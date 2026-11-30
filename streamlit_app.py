@@ -19,16 +19,16 @@ st.set_page_config(
 
 
 # =========================================================
-# DESIGN - UNHCR DATA VISUALIZATION THEME
+# DESIGN - DATA VISUALIZATION THEME
 # =========================================================
-UNHCR_BLUE="#0072BC"; DARK_BLUE="#0B3754"; MID_BLUE="#4F9ED0"; LIGHT_BLUE="#CDE3F1"
+BLUE="#0072BC"; DARK_BLUE="#0B3754"; MID_BLUE="#4F9ED0"; LIGHT_BLUE="#CDE3F1"
 PALE_BLUE="#F4F9FC"; CYAN="#6CD8FD"; GREEN="#32C189"; RED="#D25A45"; YELLOW="#FFC740"
 TEXT="#243746"; MUTED="#5C6F7B"; GRID="#D9E5EC"
-COLORS=[UNHCR_BLUE,GREEN,YELLOW,CYAN,RED,"#A097E3",DARK_BLUE,"#BFBFBF"]
+COLORS=[BLUE,GREEN,YELLOW,CYAN,RED,"#A097E3",DARK_BLUE,"#BFBFBF"]
 st.markdown("""
 <style>
 :root{
-  --unhcr-blue:#0072BC;--deep:#073B5C;--navy:#0B3754;--mid:#4F9ED0;
+  --blue:#0072BC;--deep:#073B5C;--navy:#0B3754;--mid:#4F9ED0;
   --pale:#F4F9FC;--line:#C7DCEB;--text:#0B3754;--muted:#526A7A;
 }
 html,body,[class*="css"]{font-family:Arial,"Helvetica Neue",sans-serif;}
@@ -48,7 +48,7 @@ h1,h2,h3{color:var(--text);}
 .section-title{font-size:1.36rem;font-weight:800;color:var(--text);margin:3px 0 9px;}
 
 /* KPI cards */
-.kpi-card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--unhcr-blue);
+.kpi-card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);
   padding:12px 16px 10px;border-radius:13px;box-shadow:0 5px 14px rgba(11,55,84,.09);
   height:128px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;}
 .kpi-label{color:var(--muted);font-size:.84rem;font-weight:650;line-height:1.2;min-height:28px;}
@@ -62,14 +62,14 @@ h1,h2,h3{color:var(--text);}
 /* Navigation styled as clean portfolio buttons */
 main div[data-testid="stButton"] button{border-radius:8px;min-height:52px;font-size:1.04rem;width:100%;padding-left:18px;padding-right:18px;font-weight:700;
   box-shadow:none;transition:background .16s ease,border-color .16s ease,transform .16s ease;}
-main div[data-testid="stButton"] button[kind="secondary"]{background:#fff;border:1.5px solid var(--unhcr-blue);color:var(--unhcr-blue);}
+main div[data-testid="stButton"] button[kind="secondary"]{background:#fff;border:1.5px solid var(--blue);color:var(--blue);}
 main div[data-testid="stButton"] button p{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;}main div[data-testid="stButton"] button[kind="secondary"] p{color:var(--unhcr-blue)!important;}
 main div[data-testid="stButton"] button[kind="secondary"]:hover{background:#EAF5FB;border-color:#05568B;transform:translateY(-1px);}
-main div[data-testid="stButton"] button[kind="primary"]{background:var(--unhcr-blue);border:1.5px solid var(--unhcr-blue);color:#fff;}
+main div[data-testid="stButton"] button[kind="primary"]{background:var(--blue);border:1.5px solid var(--blue);color:#fff;}
 main div[data-testid="stButton"] button[kind="primary"] p{color:#fff!important;}
 
 /* Information note and visual containers */
-.note{background:#fff;border:1px solid #E1ECF3;border-left:6px solid var(--unhcr-blue);
+.note{background:#fff;border:1px solid #E1ECF3;border-left:6px solid var(--blue);
   padding:13px 18px;border-radius:0 10px 10px 0;color:#304E61;margin:12px 0 16px;
   box-shadow:0 3px 10px rgba(11,55,84,.05);}
 div[data-testid="stPlotlyChart"]{background:#fff;border:1px solid var(--line);border-radius:14px;
@@ -718,7 +718,7 @@ def bubble_map(height=620):
     m["Latitude"]=m["Code"].map(lambda c:CAPITALS.get(c,(None,None,None))[0]); m["Longitude"]=m["Code"].map(lambda c:CAPITALS.get(c,(None,None,None))[1]); m["Capital"]=m["Code"].map(lambda c:CAPITALS.get(c,(None,None,None))[2]); m=m.dropna(subset=["Latitude","Longitude"])
     if m.empty:return None
     fig=px.scatter_map(m,lat="Latitude",lon="Longitude",size="First-time applications",size_max=52,hover_name="Country of asylum",hover_data={"Capital":True,"First-time applications":":,.0f","Latitude":False,"Longitude":False},map_style="carto-positron",zoom=2.35,center={"lat":50,"lon":12})
-    fig.update_traces(marker=dict(color=UNHCR_BLUE,opacity=.92,sizemin=7))
+    fig.update_traces(marker=dict(color=BLUE,opacity=.92,sizemin=7))
     fig.update_layout(title=dict(text="First-time applications by country of asylum",x=.02,y=.97,xanchor="left",font=dict(size=18,color=DARK_BLUE)),height=height,margin=dict(l=8,r=8,t=65,b=8),paper_bgcolor="rgba(0,0,0,0)",showlegend=False)
     return fig
 
@@ -753,7 +753,7 @@ elif page=="Nationalities":
     left,right=st.columns(2)
     with left:
         fig_country=px.bar(country_totals,x="First-time applications",y="Country of asylum",orientation="h",text_auto=".3s")
-        fig_country.update_traces(marker_color=UNHCR_BLUE); style_chart(fig_country,"Applications by country of asylum",560)
+        fig_country.update_traces(marker_color=BLUE); style_chart(fig_country,"Applications by country of asylum",560)
         fig_country.update_xaxes(title="First-time applications",tickformat="~s",gridcolor=GRID); fig_country.update_yaxes(title="")
         st.plotly_chart(fig_country,use_container_width=True)
     with right:
