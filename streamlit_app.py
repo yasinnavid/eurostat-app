@@ -37,14 +37,14 @@ html,body,[class*="css"]{font-family:Arial,"Helvetica Neue",sans-serif;}
 h1,h2,h3{color:var(--text);}
 
 /* Portfolio-style header */
-.hero{min-height:0;padding:13px 28px;border-radius:14px;color:#fff;margin-bottom:12px;
+.hero{min-height:118px;padding:20px 30px;border-radius:14px;color:#fff;margin-bottom:12px;
   background:linear-gradient(105deg,#0877C6 0%,#006DB6 56%,#0877C6 100%);
   box-shadow:0 10px 24px rgba(11,55,84,.14);display:grid;
-  grid-template-columns:auto 1fr auto;align-items:stretch;gap:20px;overflow:hidden;}
-.hero-icon{width:84px;min-height:76px;padding-right:22px;border-right:3px solid rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;box-sizing:content-box}.hero-icon svg{width:66px;height:66px;display:block;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.hero-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px}.hero-copy h1{color:#fff;margin:0!important;padding:0!important;font-size:1.82rem;font-weight:800;letter-spacing:-.025em;line-height:1.02;white-space:nowrap;}
-.hero-copy p{color:#fff;margin:0!important;padding:0!important;font-size:1.03rem;line-height:1.08;}
-.hero .credit{color:#fff;font-size:.92rem;white-space:nowrap;padding:0 0 0 24px;border-left:2px solid rgba(255,255,255,.75);display:flex;align-items:center;}
+  grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;overflow:hidden;}
+.hero-icon{width:86px;height:84px;padding-right:22px;border-right:3px solid rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;box-sizing:content-box}.hero-icon svg{width:68px;height:68px;display:block;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}.hero-copy h1{color:#fff;margin:0!important;padding:0!important;font-size:1.82rem;font-weight:800;letter-spacing:-.025em;line-height:1.06;white-space:nowrap;}
+.hero-copy p{color:#fff;margin:0!important;padding:0!important;font-size:1.03rem;line-height:1.12;}
+.hero .credit{color:#fff;font-size:.92rem;white-space:nowrap;padding:16px 0 16px 24px;border-left:2px solid rgba(255,255,255,.75);display:flex;align-items:center;}
 .section-title{font-size:1.36rem;font-weight:800;color:var(--text);margin:3px 0 9px;}
 
 /* KPI cards */
@@ -60,10 +60,10 @@ h1,h2,h3{color:var(--text);}
 .delta-up .delta-number{color:#18845A;font-weight:800}.delta-down .delta-number{color:#D43D34;font-weight:800}
 
 /* Navigation styled as clean portfolio buttons */
-main div[data-testid="stButton"] button{border-radius:8px;min-height:46px;font-size:1.02rem;font-weight:700;
+main div[data-testid="stButton"] button{border-radius:8px;min-height:52px;font-size:1.04rem;width:100%;padding-left:18px;padding-right:18px;font-weight:700;
   box-shadow:none;transition:background .16s ease,border-color .16s ease,transform .16s ease;}
 main div[data-testid="stButton"] button[kind="secondary"]{background:#fff;border:1.5px solid var(--unhcr-blue);color:var(--unhcr-blue);}
-main div[data-testid="stButton"] button[kind="secondary"] p{color:var(--unhcr-blue)!important;}
+main div[data-testid="stButton"] button p{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;}main div[data-testid="stButton"] button[kind="secondary"] p{color:var(--unhcr-blue)!important;}
 main div[data-testid="stButton"] button[kind="secondary"]:hover{background:#EAF5FB;border-color:#05568B;transform:translateY(-1px);}
 main div[data-testid="stButton"] button[kind="primary"]{background:var(--unhcr-blue);border:1.5px solid var(--unhcr-blue);color:#fff;}
 main div[data-testid="stButton"] button[kind="primary"] p{color:#fff!important;}
@@ -97,7 +97,7 @@ section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button 
 
 @media(max-width:900px){
  .block-container{padding-top:.55rem}.hero{grid-template-columns:auto 1fr;padding:20px;gap:16px}
- .hero-icon{width:58px;min-height:62px;padding-right:12px}.hero-icon svg{width:52px;height:52px}.hero-copy h1{font-size:1.42rem;white-space:normal}.hero-copy p{font-size:.95rem}
+ .hero-icon{width:58px;height:62px;padding-right:12px}.hero-icon svg{width:52px;height:52px}.hero-copy h1{font-size:1.42rem;white-space:normal}.hero-copy p{font-size:.95rem}
  .hero .credit{grid-column:1/-1;border-left:0;border-top:1px solid rgba(255,255,255,.5);padding:10px 0 0}
  .kpi-value{font-size:1.4rem}.kpi-card{height:122px;padding:10px 12px}
 }
@@ -693,7 +693,7 @@ else:
 if "dashboard_page" not in st.session_state: st.session_state.dashboard_page="Overview"
 def go(page_name): st.session_state.dashboard_page=page_name
 st.markdown('<div class="nav-row">',unsafe_allow_html=True)
-sp1,b1,b2,b3,sp2=st.columns([1.5,1,1,1,1.5],gap="large")
+sp1,b1,b2,b3,sp2=st.columns([0.8,1.35,1.35,1.35,0.8],gap="large")
 for col,name in [(b1,"Overview"),(b2,"Trends"),(b3,"Nationalities")]:
     with col:
         st.button(name,key=f"nav_{name}",type="primary" if st.session_state.dashboard_page==name else "secondary",use_container_width=True,on_click=go,args=(name,))
