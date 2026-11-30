@@ -21,59 +21,21 @@ st.set_page_config(
 # =========================================================
 # DESIGN - UNHCR DATA VISUALIZATION THEME
 # =========================================================
-UNHCR_BLUE = "#0072BC"
-DARK_BLUE = "#0B3754"
-MID_BLUE = "#4F9ED0"
-LIGHT_BLUE = "#CDE3F1"
-PALE_BLUE = "#F4F9FC"
-CYAN = "#6CD8FD"
-GREEN = "#32C189"
-RED = "#D25A45"
-YELLOW = "#FFC740"
-TEXT = "#243746"
-MUTED = "#5C6F7B"
-GRID = "#D9E5EC"
-COLORS = [UNHCR_BLUE, GREEN, YELLOW, CYAN, RED, "#A097E3", DARK_BLUE, "#BFBFBF"]
-
+UNHCR_BLUE="#0072BC"; DARK_BLUE="#0B3754"; MID_BLUE="#4F9ED0"; LIGHT_BLUE="#CDE3F1"
+PALE_BLUE="#F4F9FC"; CYAN="#6CD8FD"; GREEN="#32C189"; RED="#D25A45"; YELLOW="#FFC740"
+TEXT="#243746"; MUTED="#5C6F7B"; GRID="#D9E5EC"
+COLORS=[UNHCR_BLUE,GREEN,YELLOW,CYAN,RED,"#A097E3",DARK_BLUE,"#BFBFBF"]
 st.markdown("""
 <style>
-.stApp {background:linear-gradient(180deg,#FFFFFF 0%,#F4F9FC 100%);}
-.block-container {padding-top:1rem;padding-bottom:2rem;max-width:1760px;}
-h1,h2,h3 {color:#0B3754;}
-.hero {padding:32px 38px 28px;border-radius:20px;color:white;margin-bottom:12px;background:linear-gradient(115deg,#0B3754 0%,#05568B 48%,#0072BC 100%);box-shadow:0 12px 30px rgba(11,55,84,.20);position:relative;overflow:hidden;}
-.hero:after {content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-90px;top:-145px;background:rgba(108,216,253,.20);}
-.hero h1 {color:white;margin:0;font-size:2.45rem;font-weight:800;letter-spacing:-.03em;}
-.hero p {color:#EAF6FC;margin:9px 0 0;font-size:1.08rem;}
-.hero .credit {color:#CDE3F1;margin-top:16px;font-size:.78rem;letter-spacing:.02em;}
-.section-title {font-size:1.25rem;font-weight:800;color:#0B3754;margin:16px 0 10px;}
-.kpi-card {background:#FFFFFF;border:1px solid #D9E5EC;border-top:4px solid #0072BC;padding:15px 16px;border-radius:14px;box-shadow:0 5px 16px rgba(11,55,84,.07);height:156px;min-height:156px;max-height:156px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;}
-.kpi-label {color:#5C6F7B;font-size:.82rem;font-weight:650;line-height:1.25;min-height:32px;}
-.kpi-value {color:#0B3754;font-size:1.78rem;font-weight:800;line-height:1.12;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.kpi-text {font-size:1.45rem;white-space:normal;line-height:1.15;}
-.kpi-delta {font-size:.77rem;font-weight:700;margin-top:auto;padding-top:7px;line-height:1.25;}
-.delta-up {color:#18845A;}.delta-down {color:#B83D32;}.delta-flat {color:#5C6F7B;}
-div[data-testid="stPlotlyChart"] {background:white;border:1px solid #D9E5EC;border-radius:15px;padding:7px;overflow:hidden;box-shadow:0 5px 16px rgba(11,55,84,.055);}
-section[data-testid="stSidebar"] {background:#0B3754;}
-section[data-testid="stSidebar"] h1,section[data-testid="stSidebar"] h2,section[data-testid="stSidebar"] h3,section[data-testid="stSidebar"] label,section[data-testid="stSidebar"] p {color:white !important;}
-section[data-testid="stSidebar"] button {border-radius:9px;}
-section[data-testid="stSidebar"] button p {color:#0B3754 !important;}
-.note {background:#FFFFFF;border-left:5px solid #0072BC;padding:11px 14px;border-radius:0 10px 10px 0;color:#3E5664;margin:8px 0 14px;}
-div[data-testid="stExpander"] {border:1px solid #D9E5EC;border-radius:12px;}
-/* Top-right page navigation: hide native radio circles and style labels as buttons. */
-.nav-wrap {margin-top:-2px;}
-div[data-testid="stRadio"] > div {display:flex;justify-content:center;}
-div[role="radiogroup"] {display:flex;justify-content:center;gap:1.15rem;flex-wrap:wrap;}
-div[role="radiogroup"] label {background:#FFFFFF;border:1px solid #8FC1E1;padding:.48rem .9rem;border-radius:9px;cursor:pointer;transition:background .16s ease,border-color .16s ease,color .16s ease;min-width:92px;justify-content:center;}
-div[role="radiogroup"] label:hover {background:#EAF5FB;border-color:#4F9ED0;}
-div[role="radiogroup"] label > div:first-child {display:none !important;}
-div[role="radiogroup"] input[type="radio"] {position:absolute !important;opacity:0 !important;width:0 !important;height:0 !important;pointer-events:none !important;}
-div[role="radiogroup"] label:has(input:checked) {background:#0072BC !important;border-color:#0072BC !important;}
-div[role="radiogroup"] label:has(input:checked) p {color:#FFFFFF !important;font-weight:700;}
-div[role="radiogroup"] label p {color:#0B3754;margin:0;}
-@media (max-width:900px){.hero{padding:24px 22px}.hero h1{font-size:1.85rem}.kpi-value{font-size:1.42rem}.kpi-card{height:144px;min-height:144px;max-height:144px;padding:12px}div[role="radiogroup"]{justify-content:flex-start}}
-@media print {@page{size:A4 landscape;margin:10mm}section[data-testid="stSidebar"],header[data-testid="stHeader"],div[data-testid="stToolbar"],div[data-testid="stDecoration"],div[data-testid="stStatusWidget"],.stDeployButton,div[data-testid="stRadio"]{display:none!important}.stApp{background:#FFF!important}.block-container{max-width:none!important;padding:0!important}.hero{box-shadow:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}div[data-testid="stPlotlyChart"],.kpi-card,.note{box-shadow:none!important;break-inside:avoid;page-break-inside:avoid}}
+.stApp{background:linear-gradient(180deg,#fff 0%,#F4F9FC 100%)}.block-container{padding-top:1rem;padding-bottom:2rem;max-width:1760px}h1,h2,h3{color:#0B3754}
+.hero{padding:32px 38px 28px;border-radius:20px;color:white;margin-bottom:12px;background:linear-gradient(115deg,#0B3754 0%,#05568B 48%,#0072BC 100%);box-shadow:0 12px 30px rgba(11,55,84,.2);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-90px;top:-145px;background:rgba(108,216,253,.2)}.hero h1{color:white;margin:0;font-size:2.45rem;font-weight:800;letter-spacing:-.03em}.hero p{color:#EAF6FC;margin:9px 0 0;font-size:1.08rem}.hero .credit{color:#CDE3F1;margin-top:16px;font-size:.78rem}.section-title{font-size:1.25rem;font-weight:800;color:#0B3754;margin:16px 0 10px}
+.kpi-card{background:#fff;border:1px solid #D9E5EC;border-top:4px solid #0072BC;padding:15px 16px;border-radius:14px;box-shadow:0 5px 16px rgba(11,55,84,.07);height:156px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column}.kpi-label{color:#5C6F7B;font-size:.82rem;font-weight:650;line-height:1.25;min-height:32px}.kpi-value{color:#0B3754;font-size:1.78rem;font-weight:800;line-height:1.12;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kpi-text{font-size:1.45rem;white-space:normal}.kpi-delta{font-size:.77rem;font-weight:700;margin-top:auto;padding-top:7px}.delta-up{color:#18845A}.delta-down{color:#B83D32}.delta-flat{color:#5C6F7B}
+div[data-testid="stPlotlyChart"]{background:#fff;border:1px solid #D9E5EC;border-radius:15px;padding:7px;overflow:hidden;box-shadow:0 5px 16px rgba(11,55,84,.055)}section[data-testid="stSidebar"]{background:#0B3754}section[data-testid="stSidebar"] h1,section[data-testid="stSidebar"] h2,section[data-testid="stSidebar"] h3,section[data-testid="stSidebar"] label,section[data-testid="stSidebar"] p{color:white!important}section[data-testid="stSidebar"] button p{color:#0B3754!important}.note{background:#fff;border-left:5px solid #0072BC;padding:11px 14px;border-radius:0 10px 10px 0;color:#3E5664;margin:8px 0 14px}
+.nav-row div[data-testid="stButton"] button{min-width:145px;border-radius:9px;transition:background .16s ease,border-color .16s ease;box-shadow:none}.nav-row div[data-testid="stButton"] button:hover{background:#EAF5FB;border-color:#4F9ED0;color:#0B3754}.nav-row div[data-testid="stButton"] button[kind="primary"]{background:#0072BC;border-color:#0072BC;color:white}.nav-row div[data-testid="stButton"] button[kind="primary"] p{color:white!important}
+@media(max-width:900px){.hero{padding:24px 22px}.hero h1{font-size:1.85rem}.kpi-value{font-size:1.42rem}.kpi-card{height:144px;padding:12px}}
+@media print{@page{size:A4 landscape;margin:10mm}section[data-testid="stSidebar"],header[data-testid="stHeader"],div[data-testid="stToolbar"],div[data-testid="stDecoration"],div[data-testid="stStatusWidget"],.stDeployButton,.nav-row{display:none!important}.stApp{background:#fff!important}.block-container{max-width:none!important;padding:0!important}.hero,div[data-testid="stPlotlyChart"],.kpi-card,.note{box-shadow:none!important;break-inside:avoid}}
 </style>
-""", unsafe_allow_html=True)
+""",unsafe_allow_html=True)
 # =========================================================
 # EUROSTAT CONFIGURATION
 # Based on the thesis ETL configuration (00_config.json)
@@ -479,12 +441,7 @@ def style_chart(fig, title, height=420, legend=False):
 # =========================================================
 # USER INTERFACE
 # =========================================================
-st.markdown(
-    '<div class="hero"><h1>Eurostat Asylum Applications Trends</h1>'
-    '<p>First-time asylum applications in Europe</p>'
-    '<div class="credit">Created by Yasin Navid</div></div>',
-    unsafe_allow_html=True,
-)
+st.markdown('<div class="hero"><h1>Eurostat Asylum Applications Trends</h1><p>First-time asylum applications in Europe</p><div class="credit">Created by Yasin Navid</div></div>',unsafe_allow_html=True)
 
 now = pd.Timestamp.now()
 current_year = now.year
@@ -514,34 +471,21 @@ def select_all_nationalities():
 
 with st.sidebar:
     st.header("Dashboard filters")
-    st.button("↻ Clear all filters", use_container_width=True, on_click=clear_filters)
-    selected_years = st.slider(
-        "Year range", min_value=CFG["start_year"], max_value=current_year,
-        value=DEFAULT_YEAR_RANGE, key="years",
-    )
+    st.button("↻ Clear all filters",use_container_width=True,on_click=clear_filters)
+    selected_years=st.slider("Year range",min_value=CFG["start_year"],max_value=current_year,value=DEFAULT_YEAR_RANGE,key="years")
     st.markdown("**Country of asylum**")
-    country_options = ["All EU countries"] + list(COUNTRIES.keys())
-    selected_countries = st.multiselect(
-        "Choose countries", country_options, default=["All EU countries"], key="countries",
-        label_visibility="collapsed", placeholder="Select countries of asylum",
-    )
+    country_options=["All EU countries"]+list(COUNTRIES.keys())
+    selected_countries=st.multiselect("Choose countries",country_options,default=["All EU countries"],key="countries",label_visibility="collapsed",placeholder="Select countries of asylum")
     st.markdown("**Nationality**")
-    st.button("Select all nationalities", key="select_all_nationalities_button",
-              use_container_width=True, on_click=select_all_nationalities)
-    selected_nationalities = st.multiselect(
-        "Choose nationalities", list(NATIONALITIES.keys()), default=DEFAULT_NATIONALITIES,
-        key="nationalities", label_visibility="collapsed", placeholder="Select nationalities",
-    )
+    st.button("Select all nationalities",key="select_all_nationalities_button",use_container_width=True,on_click=select_all_nationalities)
+    selected_nationalities=st.multiselect("Choose nationalities",list(NATIONALITIES.keys()),default=DEFAULT_NATIONALITIES,key="nationalities",label_visibility="collapsed",placeholder="Select nationalities")
     st.caption("Selecting all options may take longer. Results are cached for one hour.")
     st.divider()
-    st.markdown('Source: [Eurostat](https://ec.europa.eu/eurostat/) · SDMX 3.0 API · '
-                f'{CFG["dataset"]} · applicant FRST')
-    st.caption(f"Latest requested month: {latest_available_period} "
-               f"(current month minus {CFG['lag_months']} months)")
+    st.markdown('Source: [Eurostat](https://ec.europa.eu/eurostat/) · SDMX 3.0 API · '+CFG["dataset"]+' · applicant FRST')
+    st.caption(f"Latest requested month: {latest_available_period} (current month minus {CFG['lag_months']} months)")
 
-# "All EU countries" expands to every country available in this app.
-# If it is combined with named countries, it takes precedence to avoid duplication.
-query_countries = list(COUNTRIES.keys()) if "All EU countries" in selected_countries else selected_countries
+all_eu_selected="All EU countries" in selected_countries
+query_countries=list(COUNTRIES.keys()) if all_eu_selected else selected_countries
 
 if not selected_countries or not selected_nationalities:
     st.warning("Select at least one country of asylum and one nationality.")
@@ -647,119 +591,84 @@ top_nationality = (
 
 
 # =========================================================
-# KPI HELPERS, SHARED AGGREGATES AND PAGE NAVIGATION
+# KPI HELPERS, AGGREGATES AND BUTTON NAVIGATION
 # =========================================================
-previous_year_total = df.loc[df["Year"] == latest_date.year - 1, "First-time applications"].sum()
-year_change = ((latest_year_total - previous_year_total) / previous_year_total
-               if previous_year_total != 0 else None)
+previous_year_total=df.loc[df["Year"]==latest_date.year-1,"First-time applications"].sum()
+year_change=(latest_year_total-previous_year_total)/previous_year_total if previous_year_total else None
 
-def compact_number(value):
-    value=float(value); a=abs(value)
-    if a>=1_000_000_000: return f"{value/1_000_000_000:.1f}B".replace(".0B","B")
-    if a>=1_000_000: return f"{value/1_000_000:.1f}M".replace(".0M","M")
-    if a>=1_000: return f"{value/1_000:.1f}K".replace(".0K","K")
-    return f"{value:,.0f}"
+def compact_number(v):
+    v=float(v); a=abs(v)
+    if a>=1e9:return f"{v/1e9:.1f}B".replace(".0B","B")
+    if a>=1e6:return f"{v/1e6:.1f}M".replace(".0M","M")
+    if a>=1e3:return f"{v/1e3:.1f}K".replace(".0K","K")
+    return f"{v:,.0f}"
+def delta_html(v,label):
+    if v is None:return '<div class="kpi-delta delta-flat">No comparison available</div>'
+    cls="delta-up" if v>0 else "delta-down" if v<0 else "delta-flat"; arrow="▲" if v>0 else "▼" if v<0 else "●"
+    return f'<div class="kpi-delta {cls}">{arrow} {abs(v):.1%} vs {label}</div>'
+def kpi_card(label,value,delta="",text=False):
+    cls="kpi-value kpi-text" if text else "kpi-value"
+    st.markdown(f'<div class="kpi-card"><div class="kpi-label">{label}</div><div class="{cls}" title="{value}">{value}</div>{delta}</div>',unsafe_allow_html=True)
 
-def delta_html(value, comparison_label):
-    if value is None: return '<div class="kpi-delta delta-flat">No comparison available</div>'
-    if value>0: return f'<div class="kpi-delta delta-up">▲ {abs(value):.1%} vs {comparison_label}</div>'
-    if value<0: return f'<div class="kpi-delta delta-down">▼ {abs(value):.1%} vs {comparison_label}</div>'
-    return f'<div class="kpi-delta delta-flat">● 0.0% vs {comparison_label}</div>'
+country_totals=df.groupby("Country of asylum",as_index=False)["First-time applications"].sum().sort_values("First-time applications")
+nationality_totals=df.groupby("Nationality",as_index=False)["First-time applications"].sum().sort_values("First-time applications")
+if all_eu_selected:
+    monthly=df.groupby("Date",as_index=False)["First-time applications"].sum(); monthly["Series"]="All EU countries"
+    yearly=df.groupby("Year",as_index=False)["First-time applications"].sum(); yearly["Series"]="All EU countries"
+else:
+    monthly=df.groupby(["Date","Country of asylum"],as_index=False)["First-time applications"].sum().rename(columns={"Country of asylum":"Series"})
+    yearly=df.groupby(["Year","Country of asylum"],as_index=False)["First-time applications"].sum().rename(columns={"Country of asylum":"Series"})
 
-def kpi_card(label,value,delta=None,text_value=False):
-    c="kpi-value kpi-text" if text_value else "kpi-value"
-    st.markdown(f'<div class="kpi-card"><div class="kpi-label">{label}</div>'
-                f'<div class="{c}" title="{value}">{value}</div>{delta or ""}</div>',
-                unsafe_allow_html=True)
+if "dashboard_page" not in st.session_state: st.session_state.dashboard_page="Overview"
+def go(page_name): st.session_state.dashboard_page=page_name
+st.markdown('<div class="nav-row">',unsafe_allow_html=True)
+sp1,b1,b2,b3,sp2=st.columns([1.5,1,1,1,1.5],gap="large")
+for col,name in [(b1,"Overview"),(b2,"Trends"),(b3,"Nationalities")]:
+    with col:
+        st.button(name,key=f"nav_{name}",type="primary" if st.session_state.dashboard_page==name else "secondary",use_container_width=True,on_click=go,args=(name,))
+st.markdown('</div>',unsafe_allow_html=True)
+page=st.session_state.dashboard_page
 
-monthly=df.groupby(["Date","Country of asylum"],as_index=False)["First-time applications"].sum()
-yearly=df.groupby(["Year","Country of asylum"],as_index=False)["First-time applications"].sum()
-country_totals=(df.groupby("Country of asylum",as_index=False)["First-time applications"].sum()
-                .sort_values("First-time applications"))
-nationality_totals=(df.groupby("Nationality",as_index=False)["First-time applications"].sum()
-                    .sort_values("First-time applications"))
-
-# Keep navigation at the top-right without a separate instruction label.
-nav_left, nav_col, nav_right = st.columns([1,2.4,1])
-with nav_col:
-    page=st.radio("Dashboard page",["Overview","Trends","Nationalities"],
-                  horizontal=True,label_visibility="collapsed",key="dashboard_page")
-
-def make_bubble_map(height=620):
-    map_data=country_totals.copy()
-    by_name={name:code for name,code in COUNTRIES.items()}
-    map_data["Code"]=map_data["Country of asylum"].map(by_name)
-    map_data["Latitude"]=map_data["Code"].map(lambda c: CAPITALS.get(c,(None,None,None))[0])
-    map_data["Longitude"]=map_data["Code"].map(lambda c: CAPITALS.get(c,(None,None,None))[1])
-    map_data["Capital"]=map_data["Code"].map(lambda c: CAPITALS.get(c,(None,None,None))[2])
-    map_data=map_data.dropna(subset=["Latitude","Longitude"])
-    if map_data.empty: return None
-    # Carto Positron gives a light grey/azure style close to the Power BI reference.
-    fig=px.scatter_map(map_data,lat="Latitude",lon="Longitude",
-        size="First-time applications",size_max=52,hover_name="Country of asylum",
-        hover_data={"Capital":True,"First-time applications":":,.0f","Latitude":False,"Longitude":False},
-        map_style="carto-positron",zoom=2.35,center={"lat":50,"lon":12})
+def bubble_map(height=620):
+    m=country_totals.copy(); codes={n:c for n,c in COUNTRIES.items()}; m["Code"]=m["Country of asylum"].map(codes)
+    m["Latitude"]=m["Code"].map(lambda c:CAPITALS.get(c,(None,None,None))[0]); m["Longitude"]=m["Code"].map(lambda c:CAPITALS.get(c,(None,None,None))[1]); m["Capital"]=m["Code"].map(lambda c:CAPITALS.get(c,(None,None,None))[2]); m=m.dropna(subset=["Latitude","Longitude"])
+    if m.empty:return None
+    fig=px.scatter_map(m,lat="Latitude",lon="Longitude",size="First-time applications",size_max=52,hover_name="Country of asylum",hover_data={"Capital":True,"First-time applications":":,.0f","Latitude":False,"Longitude":False},map_style="carto-positron",zoom=2.35,center={"lat":50,"lon":12})
     fig.update_traces(marker=dict(color=UNHCR_BLUE,opacity=.92,sizemin=7))
-    fig.update_layout(title=dict(text="First-time applications by country of asylum",x=.02,y=.97,
-                      xanchor="left",yanchor="top",font=dict(size=18,color=DARK_BLUE)),
-                      height=height,margin=dict(l=8,r=8,t=65,b=8),
-                      paper_bgcolor="rgba(0,0,0,0)",showlegend=False)
+    fig.update_layout(title=dict(text="First-time applications by country of asylum",x=.02,y=.97,xanchor="left",font=dict(size=18,color=DARK_BLUE)),height=height,margin=dict(l=8,r=8,t=65,b=8),paper_bgcolor="rgba(0,0,0,0)",showlegend=False)
+    return fig
+
+def nationality_map():
+    m=nationality_totals.copy()
+    geo_alias={"DR Congo":"Democratic Republic of the Congo","Côte d’Ivoire":"Ivory Coast","Türkiye":"Turkey","Russia":"Russian Federation","Palestine":"Palestine"}
+    m["Map country"]=m["Nationality"].replace(geo_alias)
+    fig=px.choropleth(m,locations="Map country",locationmode="country names",color="First-time applications",hover_name="Nationality",hover_data={"First-time applications":":,.0f","Map country":False},color_continuous_scale=[[0,"#CDE3F1"],[.35,"#8FC1E1"],[.7,"#4F9ED0"],[1,"#0072BC"]])
+    fig.update_geos(projection_type="natural earth",showframe=False,showcoastlines=True,coastlinecolor="#B8C6CE",showland=True,landcolor="#EDF1F3",showocean=True,oceancolor="#F5FAFD",showlakes=True,lakecolor="#F5FAFD",countrycolor="#FFFFFF")
+    fig.update_layout(title=dict(text="First-time applications by nationality",x=.02,xanchor="left",font=dict(size=18,color=DARK_BLUE)),height=610,margin=dict(l=8,r=8,t=65,b=8),paper_bgcolor="rgba(0,0,0,0)",coloraxis_colorbar=dict(title="Applications",tickformat="~s"))
     return fig
 
 if page=="Overview":
     st.markdown('<div class="section-title">Overview</div>',unsafe_allow_html=True)
-    k1,k2,k3,k4,k5=st.columns(5)
-    with k1: kpi_card("Selected-period total",compact_number(period_total))
-    with k2: kpi_card(f"Latest month · {latest_date:%b %Y}",compact_number(latest_total),
-                      delta_html(change,previous_date.strftime("%b")))
-    with k3: kpi_card(f"{latest_date.year} total",compact_number(latest_year_total),
-                      delta_html(year_change,str(latest_date.year-1)))
-    with k4: kpi_card("Top asylum country",top_country,text_value=True)
-    with k5: kpi_card("Top nationality",top_nationality,text_value=True)
+    c1,c2,c3,c4,c5=st.columns(5)
+    with c1:kpi_card("Selected-period total",compact_number(period_total))
+    with c2:kpi_card(f"Latest month · {latest_date:%b %Y}",compact_number(latest_total),delta_html(change,previous_date.strftime("%b")))
+    with c3:kpi_card(f"{latest_date.year} total",compact_number(latest_year_total),delta_html(year_change,str(latest_date.year-1)))
+    with c4:kpi_card("Top asylum country",top_country,text=True)
+    with c5:kpi_card("Top nationality",top_nationality,text=True)
     st.markdown('<div class="note">The latest year may be incomplete. Eurostat observation flags are retained in the downloadable observations where available. The dashboard sums the selected sex and age categories to calculate totals.</div>',unsafe_allow_html=True)
-    fig_map=make_bubble_map(620)
-    if fig_map is not None: st.plotly_chart(fig_map,use_container_width=True)
-
+    fig=bubble_map()
+    if fig is not None:st.plotly_chart(fig,use_container_width=True)
 elif page=="Trends":
     st.markdown('<div class="section-title">Trends</div>',unsafe_allow_html=True)
-    fig_monthly=px.line(monthly,x="Date",y="First-time applications",color="Country of asylum",
-                        markers=True,color_discrete_sequence=COLORS)
-    style_chart(fig_monthly,"Monthly first-time asylum applications",500,True)
-    fig_monthly.update_traces(line=dict(width=2.7),marker=dict(size=5),
-        hovertemplate="<b>%{fullData.name}</b><br>%{x|%b %Y}<br>%{y:,.0f}<extra></extra>")
-    fig_monthly.update_xaxes(title="Month",gridcolor=GRID)
-    fig_monthly.update_yaxes(title="First-time applications",tickformat="~s",gridcolor=GRID)
-    st.plotly_chart(fig_monthly,use_container_width=True)
-    fig_yearly=px.bar(yearly,x="Year",y="First-time applications",color="Country of asylum",
-                      barmode="group",color_discrete_sequence=COLORS)
-    style_chart(fig_yearly,"Annual first-time asylum applications",470,True)
-    fig_yearly.update_xaxes(title="Year",dtick=1,gridcolor=GRID)
-    fig_yearly.update_yaxes(title="First-time applications",tickformat="~s",gridcolor=GRID)
-    st.plotly_chart(fig_yearly,use_container_width=True)
-
+    fig=px.line(monthly,x="Date",y="First-time applications",color="Series",markers=True,color_discrete_sequence=COLORS)
+    style_chart(fig,"Monthly first-time asylum applications",500,True); fig.update_traces(line=dict(width=2.7),marker=dict(size=5),hovertemplate="<b>%{fullData.name}</b><br>%{x|%b %Y}<br>%{y:,.0f}<extra></extra>"); fig.update_xaxes(title="Month",gridcolor=GRID); fig.update_yaxes(title="First-time applications",tickformat="~s",gridcolor=GRID); st.plotly_chart(fig,use_container_width=True)
+    fig=px.bar(yearly,x="Year",y="First-time applications",color="Series",barmode="group",color_discrete_sequence=COLORS)
+    style_chart(fig,"Annual first-time asylum applications",470,True); fig.update_xaxes(title="Year",dtick=1,gridcolor=GRID); fig.update_yaxes(title="First-time applications",tickformat="~s",gridcolor=GRID); st.plotly_chart(fig,use_container_width=True)
 elif page=="Nationalities":
-    st.markdown('<div class="section-title">Countries and nationalities</div>',unsafe_allow_html=True)
-    left,right=st.columns(2)
-    with left:
-        fig_country=px.bar(country_totals,x="First-time applications",y="Country of asylum",
-                           orientation="h",text_auto=".3s")
-        fig_country.update_traces(marker_color=UNHCR_BLUE)
-        style_chart(fig_country,"Applications by country of asylum",540)
-        fig_country.update_xaxes(title="First-time applications",tickformat="~s",gridcolor=GRID)
-        fig_country.update_yaxes(title="")
-        st.plotly_chart(fig_country,use_container_width=True)
-    with right:
-        fig_nat=px.bar(nationality_totals,x="First-time applications",y="Nationality",
-                       orientation="h",text_auto=".3s")
-        fig_nat.update_traces(marker_color=MID_BLUE)
-        style_chart(fig_nat,"Applications by nationality",540)
-        fig_nat.update_xaxes(title="First-time applications",tickformat="~s",gridcolor=GRID)
-        fig_nat.update_yaxes(title="")
-        st.plotly_chart(fig_nat,use_container_width=True)
+    st.markdown('<div class="section-title">Nationalities</div>',unsafe_allow_html=True)
+    st.plotly_chart(nationality_map(),use_container_width=True)
+    fig=px.bar(nationality_totals,x="First-time applications",y="Nationality",orientation="h",text_auto=".3s"); fig.update_traces(marker_color=MID_BLUE); style_chart(fig,"Applications by nationality",560); fig.update_xaxes(title="First-time applications",tickformat="~s",gridcolor=GRID); fig.update_yaxes(title=""); st.plotly_chart(fig,use_container_width=True)
 
 with st.expander("View and download the Eurostat observations"):
-    table=df[["Date","Year","Month","Country of asylum","Nationality","First-time applications","Status"]].sort_values(["Date","Country of asylum","Nationality"],ascending=[False,True,True]).copy()
-    table["Date"]=table["Date"].dt.strftime("%Y-%m")
-    st.dataframe(table,use_container_width=True,hide_index=True)
-    st.download_button("Download selected Eurostat data as CSV",data=table.to_csv(index=False).encode("utf-8-sig"),file_name="eurostat_first_time_asylum_applications.csv",mime="text/csv")
+    table=df[["Date","Year","Month","Country of asylum","Nationality","First-time applications","Status"]].sort_values(["Date","Country of asylum","Nationality"],ascending=[False,True,True]).copy(); table["Date"]=table["Date"].dt.strftime("%Y-%m"); st.dataframe(table,use_container_width=True,hide_index=True); st.download_button("Download selected Eurostat data as CSV",data=table.to_csv(index=False).encode("utf-8-sig"),file_name="eurostat_first_time_asylum_applications.csv",mime="text/csv")
 st.caption(f"Showing {len(df):,} monthly country-nationality observations. Source: [Eurostat](https://ec.europa.eu/eurostat/) SDMX 3.0 API · {CFG['dataset']}.")
