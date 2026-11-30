@@ -28,14 +28,13 @@ COLORS=[UNHCR_BLUE,GREEN,YELLOW,CYAN,RED,"#A097E3",DARK_BLUE,"#BFBFBF"]
 st.markdown("""
 <style>
 .stApp{background:linear-gradient(180deg,#fff 0%,#F4F9FC 100%)}.block-container{padding-top:1rem;padding-bottom:2rem;max-width:1760px}h1,h2,h3{color:#0B3754}
-.hero{padding:32px 38px 28px;border-radius:20px;color:white;margin-bottom:12px;background:linear-gradient(115deg,#0B3754 0%,#05568B 48%,#0072BC 100%);box-shadow:0 12px 30px rgba(11,55,84,.2);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-90px;top:-145px;background:rgba(108,216,253,.2)}.hero h1{color:white;margin:0;font-size:2.45rem;font-weight:800;letter-spacing:-.03em}.hero p{color:#EAF6FC;margin:9px 0 0;font-size:1.08rem}.hero .credit{color:#CDE3F1;margin-top:16px;font-size:.78rem}.section-title{font-size:1.25rem;font-weight:800;color:#0B3754;margin:16px 0 10px}
-.kpi-card{background:#fff;border:1px solid #D9E5EC;border-top:4px solid #0072BC;padding:12px 16px;border-radius:14px;box-shadow:0 5px 16px rgba(11,55,84,.07);height:156px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column}.kpi-label{color:#5C6F7B;font-size:.82rem;font-weight:650;line-height:1.25;min-height:32px}.kpi-value{color:#0B3754;font-size:1.78rem;font-weight:800;line-height:1.12;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kpi-text{font-size:1.45rem;white-space:normal}.kpi-delta{font-size:.9rem;font-weight:650;margin-top:8px;padding-top:0;color:#5C6F7B;line-height:1.2}.delta-up,.delta-down,.delta-flat{color:#5C6F7B}.delta-up .delta-number{color:#18845A;font-weight:800}.delta-down .delta-number{color:#D25A45;font-weight:800}.delta-flat .delta-number{color:#5C6F7B;font-weight:800}
+.hero{padding:32px 38px 28px;border-radius:20px;color:white;margin-bottom:12px;background:linear-gradient(115deg,#0B3754 0%,#05568B 48%,#0072BC 100%);box-shadow:0 12px 30px rgba(11,55,84,.2);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-90px;top:-145px;background:rgba(108,216,253,.2)}.hero h1{color:white;margin:0;font-size:2.45rem;font-weight:800;letter-spacing:-.03em}.hero p{color:#EAF6FC;margin:9px 0 0;font-size:1.08rem}.hero .credit{color:#CDE3F1;margin-top:16px;font-size:.78rem}.section-title{font-size:1.25rem;font-weight:800;color:#0B3754;margin:2px 0 7px}
+.kpi-card{background:#fff;border:1px solid #D9E5EC;border-top:4px solid #0072BC;padding:10px 16px;border-radius:14px;box-shadow:0 5px 16px rgba(11,55,84,.07);height:126px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column}.kpi-label{color:#5C6F7B;font-size:.82rem;font-weight:650;line-height:1.25;min-height:32px}.kpi-value{color:#0B3754;font-size:1.78rem;font-weight:800;line-height:1.12;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kpi-text{font-size:1.45rem;white-space:normal}.kpi-delta{font-size:.9rem;font-weight:650;margin-top:6px;padding-top:0;color:#5C6F7B}.delta-up,.delta-down,.delta-flat{color:#5C6F7B}.delta-up .delta-number{color:#18845A;font-weight:800}.delta-down .delta-number{color:#D25A45;font-weight:800}
 div[data-testid="stPlotlyChart"]{background:#fff;border:1px solid #D9E5EC;border-radius:15px;padding:7px;overflow:hidden;box-shadow:0 5px 16px rgba(11,55,84,.055)}section[data-testid="stSidebar"]{background:#0B3754}section[data-testid="stSidebar"] h1,section[data-testid="stSidebar"] h2,section[data-testid="stSidebar"] h3,section[data-testid="stSidebar"] label,section[data-testid="stSidebar"] p{color:white!important}section[data-testid="stSidebar"] button p{color:#0B3754!important}
-section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button,
-section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button svg {color:#FFFFFF !important;fill:#FFFFFF !important;}
-[data-testid="stSidebarCollapsedControl"] button,[data-testid="stSidebarCollapsedControl"] button svg {color:#0B3754 !important;fill:#0B3754 !important;}.note{background:#fff;border-left:5px solid #0072BC;padding:11px 14px;border-radius:0 10px 10px 0;color:#3E5664;margin:8px 0 14px}
+section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button,section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button svg{color:#FFFFFF!important;fill:#FFFFFF!important}
+[data-testid="stSidebarCollapsedControl"] button,[data-testid="stSidebarCollapsedControl"] button svg{color:#0B3754!important;fill:#0B3754!important}.note{background:#fff;border-left:5px solid #0072BC;padding:11px 14px;border-radius:0 10px 10px 0;color:#3E5664;margin:8px 0 14px}
 .nav-row div[data-testid="stButton"] button{min-width:145px;border-radius:9px;transition:background .16s ease,border-color .16s ease;box-shadow:none}.nav-row div[data-testid="stButton"] button:hover{background:#EAF5FB;border-color:#4F9ED0;color:#0B3754}.nav-row div[data-testid="stButton"] button[kind="primary"]{background:#0072BC;border-color:#0072BC;color:white}.nav-row div[data-testid="stButton"] button[kind="primary"] p{color:white!important}
-@media(max-width:900px){.hero{padding:24px 22px}.hero h1{font-size:1.85rem}.kpi-value{font-size:1.42rem}.kpi-card{height:144px;padding:12px}}
+@media(max-width:900px){.hero{padding:24px 22px}.hero h1{font-size:1.85rem}.kpi-value{font-size:1.42rem}.kpi-card{height:122px;padding:9px 12px}}
 @media print{@page{size:A4 landscape;margin:10mm}section[data-testid="stSidebar"],header[data-testid="stHeader"],div[data-testid="stToolbar"],div[data-testid="stDecoration"],div[data-testid="stStatusWidget"],.stDeployButton,.nav-row{display:none!important}.stApp{background:#fff!important}.block-container{max-width:none!important;padding:0!important}.hero,div[data-testid="stPlotlyChart"],.kpi-card,.note{box-shadow:none!important;break-inside:avoid}}
 </style>
 """,unsafe_allow_html=True)
@@ -658,7 +657,7 @@ if page=="Overview":
     with c3:kpi_card(f"{latest_date.year} total",compact_number(latest_year_total),delta_html(year_change,str(latest_date.year-1)))
     with c4:kpi_card("Top asylum country",top_country,text=True)
     with c5:kpi_card("Top nationality",top_nationality,text=True)
-    st.markdown('<div class="note">The latest year may be incomplete. Eurostat observation flags are retained in the downloadable observations where available. The dashboard sums the selected sex and age categories to calculate totals.</div>',unsafe_allow_html=True)
+    st.markdown('<div class="note">The latest year may be incomplete. Eurostat observation flags are retained in the downloadable observations where available.</div>',unsafe_allow_html=True)
     fig=bubble_map()
     if fig is not None:st.plotly_chart(fig,use_container_width=True)
 elif page=="Trends":
@@ -672,17 +671,13 @@ elif page=="Nationalities":
     left,right=st.columns(2)
     with left:
         fig_country=px.bar(country_totals,x="First-time applications",y="Country of asylum",orientation="h",text_auto=".3s")
-        fig_country.update_traces(marker_color=UNHCR_BLUE)
-        style_chart(fig_country,"Applications by country of asylum",560)
-        fig_country.update_xaxes(title="First-time applications",tickformat="~s",gridcolor=GRID)
-        fig_country.update_yaxes(title="")
+        fig_country.update_traces(marker_color=UNHCR_BLUE); style_chart(fig_country,"Applications by country of asylum",560)
+        fig_country.update_xaxes(title="First-time applications",tickformat="~s",gridcolor=GRID); fig_country.update_yaxes(title="")
         st.plotly_chart(fig_country,use_container_width=True)
     with right:
         fig_nat=px.bar(nationality_totals,x="First-time applications",y="Nationality",orientation="h",text_auto=".3s")
-        fig_nat.update_traces(marker_color=MID_BLUE)
-        style_chart(fig_nat,"Applications by nationality",560)
-        fig_nat.update_xaxes(title="First-time applications",tickformat="~s",gridcolor=GRID)
-        fig_nat.update_yaxes(title="")
+        fig_nat.update_traces(marker_color=MID_BLUE); style_chart(fig_nat,"Applications by nationality",560)
+        fig_nat.update_xaxes(title="First-time applications",tickformat="~s",gridcolor=GRID); fig_nat.update_yaxes(title="")
         st.plotly_chart(fig_nat,use_container_width=True)
     st.plotly_chart(nationality_map(),use_container_width=True)
 
