@@ -12,7 +12,7 @@ import streamlit as st
 # PAGE SETTINGS
 # =========================================================
 st.set_page_config(
-    page_title="Eurostat Analytical Dashboard",
+    page_title="Eurostat Asylum Applications Trends",
     page_icon="📊",
     layout="wide",
 )
@@ -37,14 +37,14 @@ html,body,[class*="css"]{font-family:Arial,"Helvetica Neue",sans-serif;}
 h1,h2,h3{color:var(--text);}
 
 /* Portfolio-style header */
-.hero{min-height:124px;padding:18px 30px;border-radius:14px;color:#fff;margin-bottom:12px;
+.hero{height:104px;min-height:104px;padding:0 30px;border-radius:14px;color:#fff;margin-bottom:12px;
   background:linear-gradient(105deg,#0877C6 0%,#006DB6 56%,#0877C6 100%);
   box-shadow:0 10px 24px rgba(11,55,84,.14);display:grid;
-  grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;overflow:hidden;}
-.hero-icon{width:88px;height:88px;padding-right:22px;border-right:3px solid rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;box-sizing:content-box}.hero-icon svg{width:70px;height:70px;display:block;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.hero-copy{height:88px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}.hero-copy h1{color:#fff;margin:0!important;padding:0!important;font-size:1.82rem;font-weight:800;letter-spacing:-.025em;line-height:1.04;white-space:nowrap;}
-.hero-copy p{color:#fff;margin:0!important;padding:0!important;font-size:1.03rem;line-height:1.1;}
-.hero .credit{height:88px;box-sizing:border-box;color:#fff;font-size:.92rem;white-space:nowrap;padding:0 0 0 24px;border-left:3px solid rgba(255,255,255,.82);display:flex;align-items:center;}
+  grid-template-columns:78px 3px minmax(0,1fr) 1px auto;align-items:center;column-gap:18px;overflow:hidden;}
+.hero-icon{width:78px;height:100%;display:flex;align-items:center;justify-content:center}.hero-icon svg{width:58px;height:58px;display:block;stroke:#fff;fill:none;stroke-width:2.35;stroke-linecap:round;stroke-linejoin:round}.hero-divider-left{width:3px;height:66px;background:rgba(255,255,255,.94);border-radius:2px}.hero-divider-right{width:1px;height:54px;background:rgba(255,255,255,.88)}
+.hero-copy{height:72px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px;min-width:0}.hero-copy h1{color:#fff;margin:0!important;padding:0!important;font-size:1.72rem;font-weight:800;letter-spacing:-.022em;line-height:1.02;white-space:nowrap;}
+.hero-copy p{color:#fff;margin:0!important;padding:0!important;font-size:1.02rem;line-height:1.05;white-space:nowrap;}
+.hero .credit{height:72px;color:#fff;font-size:.91rem;white-space:nowrap;padding:0 0 0 10px;display:flex;align-items:center;justify-content:flex-start;}
 .section-title{font-size:1.36rem;font-weight:800;color:var(--text);margin:3px 0 9px;}
 
 /* KPI cards */
@@ -97,7 +97,7 @@ section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button 
 
 @media(max-width:900px){
  .block-container{padding-top:.55rem}.hero{grid-template-columns:auto 1fr;padding:20px;gap:16px}
- .hero-icon{width:58px;height:66px;padding-right:12px}.hero-icon svg{width:52px;height:52px}.hero-copy{height:66px}.hero-copy h1{font-size:1.42rem;white-space:normal}.hero .credit{height:auto}.hero-copy p{font-size:.95rem}
+ .hero{height:auto;min-height:112px;padding:14px 18px;grid-template-columns:54px 2px minmax(0,1fr)}.hero-icon{width:54px}.hero-icon svg{width:46px;height:46px}.hero-divider-left{height:58px;width:2px}.hero-copy{height:66px}.hero-copy h1{font-size:1.34rem;white-space:normal}.hero-copy p{font-size:.9rem;white-space:normal}.hero-divider-right,.hero .credit{display:none}.hero-copy p{font-size:.95rem}
  .hero .credit{grid-column:1/-1;border-left:0;border-top:1px solid rgba(255,255,255,.5);padding:10px 0 0}
  .kpi-value{font-size:1.4rem}.kpi-card{height:122px;padding:10px 12px}
 }
@@ -512,7 +512,7 @@ def style_chart(fig, title, height=420, legend=False):
 # =========================================================
 # USER INTERFACE
 # =========================================================
-st.markdown('<div class="hero"><div class="hero-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26"/><path d="M6 32h52"/><path d="M32 6c8 7 13 16 13 26S40 51 32 58"/><path d="M32 6c-8 7-13 16-13 26s5 19 13 26"/><path d="M11 18h42"/><path d="M11 46h42"/></svg></div><div class="hero-copy"><h1>Eurostat Analytical Dashboard</h1><p>First-time asylum applications in Europe</p></div><div class="credit">Created by Yasin Navid</div></div>',unsafe_allow_html=True)
+st.markdown('<div class="hero"><div class="hero-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25"/><path d="M7 32h50"/><path d="M32 7c7.7 7 12 15.6 12 25S39.7 50 32 57"/><path d="M32 7c-7.7 7-12 15.6-12 25s4.3 18 12 25"/><path d="M12 18.5h40"/><path d="M12 45.5h40"/></svg></div><div class="hero-divider-left"></div><div class="hero-copy"><h1>Eurostat Asylum Applications Trends</h1><p>First-time asylum applications in Europe</p></div><div class="hero-divider-right"></div><div class="credit">Created by Yasin Navid</div></div>',unsafe_allow_html=True)
 
 now = pd.Timestamp.now()
 current_year = now.year
